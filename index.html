@@ -3,7 +3,7 @@
 ╔══════════════════════════════════════════════════════════════════════╗
 ║  PORTFÓLIO "MENU DE VIDEOGAME" — RAFAEL SIMÃO CARNEIRO (Rolfis)      ║
 ║  Inspirado no menu de canais do Wii, com as cores do MathUni         ║
-║  (laranja + branco) e o cursor do jogo.                              ║
+║  (laranja + branco) e o cursor do jogo. Tem tema claro e escuro.     ║
 ║                                                                      ║
 ║  COMO FUNCIONA                                                       ║
 ║   • Tela de start → botão "Iniciar portfólio"                        ║
@@ -11,20 +11,19 @@
 ║       1 Quem sou eu · 2 Meus projetos · 3 Fale comigo                ║
 ║   • Clique num canal → abre com zoom (estilo Wii)                    ║
 ║   • Dentro do canal: ◀ ▶ trocam de canal · "Menu" ou Esc voltam      ║
+║   • Botão de sol/lua (embaixo, ao lado do de contato) troca o tema   ║
 ║                                                                      ║
-║  COMO EDITAR → Ctrl+F e procure:  ✏️ EDITE                            ║
-║    ✏️ EDITE [START]    → textos da tela inicial (HTML)                ║
-║    ✏️ EDITE [GRADE]    → os quadrados de cada linha (HTML)            ║
-║    ✏️ EDITE [CANAIS]   → texto, selo e botão de cada canal (JS)       ║
-║    ✏️ EDITE [CONTATOS] → links (JS)                                   ║
-║    ✏️ EDITE [SKILLS]   → habilidades (JS)                             ║
-║    ✏️ EDITE [MATHUNI]  → progresso e botão do MathUni (JS)            ║
-║    ✏️ EDITE [COR]      → laranja do MathUni (variáveis no :root)      ║
+║  COMO EDITAR O CONTEÚDO → abra o dados.js                            ║
+║    Projetos, textos, links, skills, currículo e as linhas do menu    ║
+║    ficam todos lá, com um passo a passo no topo do arquivo.          ║
+║                                                                      ║
+║  COMO EDITAR O VISUAL → aqui no index.html (Ctrl+F: ✏️ EDITE)         ║
+║    ✏️ EDITE [COR]   → cores dos temas claro e escuro (no :root)       ║
+║    ✏️ EDITE [START] → textos da tela inicial (HTML)                   ║
 ║                                                                      ║
 ║  PASTAS (envie tudo junto):                                          ║
-║    index.html                                                        ║
-║    img/      rafael.jpg · mathuni.jpg · mathfund.jpg ·               ║
-║              cifradog.jpg · cifradog-logo.png                        ║
+║    index.html · dados.js                                             ║
+║    img/      fotos dos projetos e do Rafael                          ║
 ║    cursors/  arrow.png · pointer.png · hand.png  (cursores do jogo)  ║
 ╚══════════════════════════════════════════════════════════════════════╝
 -->
@@ -34,26 +33,90 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rafael Simão Carneiro · Portfólio</title>
 <meta name="description" content="Portfólio de Rafael Simão Carneiro em forma de menu de videogame: jogos educativos web, sites e música.">
-<meta name="theme-color" content="#f2f3f4">
+<meta name="theme-color" id="meta-tema" content="#f2f3f4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 
+<!-- Conteúdo editável (projetos, textos, links…) -->
+<script src="dados.js"></script>
+<!-- Aplica o tema ANTES de desenhar a página, para não piscar -->
+<script>
+(function(){
+  var t = null;
+  try { t = localStorage.getItem("menuTema"); } catch(e) {}
+  if (t !== "claro" && t !== "escuro") {
+    t = TEMA_PADRAO === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro")
+                               : (TEMA_PADRAO === "escuro" ? "escuro" : "claro");
+  }
+  document.documentElement.dataset.tema = t;
+})();
+</script>
+
 <style>
 /* ================================================================
    ✏️ EDITE [COR] — cores do MathUni + cinzas do menu do Wii
+   Tudo usa variáveis: o bloco :root é o tema CLARO e o bloco
+   :root[data-tema="escuro"] logo abaixo é o tema ESCURO.
    ================================================================ */
 :root{
+  color-scheme:light;
   --laranja:      #ff8705;   /* laranja do título do MathUni */
   --laranja-esc:  #e56f00;
   --laranja-claro:#ffb347;
-  --branco:       #ffffff;
+  --laranja-texto:#e56f00;   /* laranja usado em TEXTO (no escuro fica mais claro) */
   --fundo:        #f2f3f4;
-  --linha:        #e7e9eb;
+  --linha:        #e7e9eb;   /* listras do fundo */
   --borda:        #c8cdd1;
   --cinza:        #8e979e;
   --texto:        #3f474e;
+  --texto-2:      #5a636b;   /* parágrafos dentro do canal */
   --fonte: "M PLUS Rounded 1c","Segoe UI",system-ui,sans-serif;
+
+  /* superfícies (cartões, botões, balões) */
+  --card:         #ffffff;
+  --card-base:    #eef0f2;   /* fim do degradê dos botões */
+  --btn-sombra:   #d9dde0;
+  --canal-fundo:  #fafbfb;
+  --canal-inset:  #ffffff;
+  --brilho-vidro: rgba(255,255,255,.45);
+  --rotulo-fundo: rgba(255,255,255,.92);
+  --suave:        #f6f7f8;   /* lista de links do GitHub */
+  --suave-borda:  #eceef0;
+  --linha-card:   #e3e6e8;   /* borda de cartões e chips */
+  --chip-sombra:  #e7e9eb;
+  --selo-fundo:   #fff1e2;
+  --selo-borda:   #ffd3a6;
+  --progresso-fundo:#eef0f2;
+  --progresso-borda:#dfe3e6;
+
+  /* telas */
+  --inicio-a:     #ffffff;   /* listras da tela de start */
+  --inicio-b:     #f1f2f3;
+  --onda:         #f4f5f6;
+  --barra-1:      #fdfdfd;   /* barra de baixo */
+  --barra-2:      #e3e7ea;
+  --barra-canal-1:#fdfdfd;   /* barra do canal aberto */
+  --barra-canal-2:#e9ecee;
+  --redondo-1:    #ffffff;   /* botões redondos e mini botões */
+  --redondo-2:    #eef0f2;
+  --redondo-borda:#d3d8db;
+  --redondo-texto:#a3abb1;
+
+  /* artes dos quadrados */
+  --arte-texto-1: #ffffff;
+  --arte-texto-2: #eef7ff;
+  --arte-texto-3: #fff3e6;
+  --arte-gravado-1:#ffffff;
+  --arte-gravado-2:#f1f2f3;
+  --gravado-t1:   #a7aeb4;
+  --gravado-luz:  #ffffff;
+  --gravado-sombra:rgba(0,0,0,.12);
+  --reflexo-gravado:rgba(255,255,255,.45);
+  --reflexo:      rgba(255,255,255,.9);
+  --arte-rede-1:  #ffffff;
+  --arte-rede-2:  #f3f5f6;
+  --github:       #24292f;
 
   --barra: 104px;            /* altura da barra de baixo (diminua para ela ocupar menos) */
 
@@ -61,6 +124,60 @@
   --cursor:       url("cursors/arrow.png") 4 3, auto;
   --cursor-clique:url("cursors/pointer.png") 6 3, pointer;
   --cursor-mao:   url("cursors/hand.png") 16 4, pointer;
+}
+
+/* ---- TEMA ESCURO: a base é o cinza #191919 ---- */
+:root[data-tema="escuro"]{
+  color-scheme:dark;
+  --laranja-texto:#ffa040;
+  --fundo:        #191919;
+  --linha:        #1f1f1f;
+  --borda:        #3d3d3d;
+  --cinza:        #9b9b9b;
+  --texto:        #ececec;
+  --texto-2:      #bcbcbc;
+
+  --card:         #242424;
+  --card-base:    #1f1f1f;
+  --btn-sombra:   #0d0d0d;
+  --canal-fundo:  #222222;
+  --canal-inset:  #2b2b2b;
+  --brilho-vidro: rgba(255,255,255,.07);
+  --rotulo-fundo: rgba(25,25,25,.88);
+  --suave:        #2a2a2a;
+  --suave-borda:  #373737;
+  --linha-card:   #353535;
+  --chip-sombra:  #101010;
+  --selo-fundo:   rgba(255,135,5,.14);
+  --selo-borda:   rgba(255,135,5,.45);
+  --progresso-fundo:#2a2a2a;
+  --progresso-borda:#3a3a3a;
+
+  --inicio-a:     #1d1d1d;
+  --inicio-b:     #191919;
+  --onda:         #202020;
+  --barra-1:      #282828;
+  --barra-2:      #1a1a1a;
+  --barra-canal-1:#282828;
+  --barra-canal-2:#1c1c1c;
+  --redondo-1:    #303030;
+  --redondo-2:    #232323;
+  --redondo-borda:#464646;
+  --redondo-texto:#a0a0a0;
+
+  --arte-texto-1: #262626;
+  --arte-texto-2: #2a2a2a;
+  --arte-texto-3: #2f261d;
+  --arte-gravado-1:#282828;
+  --arte-gravado-2:#202020;
+  --gravado-t1:   #707070;
+  --gravado-luz:  rgba(255,255,255,.06);
+  --gravado-sombra:rgba(0,0,0,.7);
+  --reflexo-gravado:rgba(255,255,255,.1);
+  --reflexo:      rgba(255,255,255,.14);
+  --arte-rede-1:  #282828;
+  --arte-rede-2:  #202020;
+  --github:       #f0f0f0;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -80,20 +197,20 @@ img{display:block;max-width:100%}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ================================================================
-   BOTÕES ESTILO WII (retângulo arredondado branco, borda cinza)
+   BOTÕES ESTILO WII (retângulo arredondado, borda cinza)
    ================================================================ */
 .btn-wii{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   min-width:220px;height:64px;padding:0 26px;border-radius:18px;
   font-size:1.12rem;font-weight:800;color:var(--texto);
-  background:linear-gradient(#fff 0%,#fff 50%,#eef0f2 100%);
+  background:linear-gradient(var(--card) 0%,var(--card) 50%,var(--card-base) 100%);
   border:3px solid var(--borda);
-  box-shadow:0 4px 0 #d9dde0,0 8px 18px rgba(0,0,0,.08),inset 0 2px 0 #fff;
+  box-shadow:0 4px 0 var(--btn-sombra),0 8px 18px rgba(0,0,0,.08),inset 0 2px 0 var(--canal-inset);
   transition:border-color .2s,box-shadow .2s,transform .15s;
 }
-.btn-wii:hover,.btn-wii:focus-visible{border-color:var(--laranja);box-shadow:0 4px 0 #d9dde0,0 0 0 5px rgba(255,135,5,.25),0 10px 20px rgba(0,0,0,.1);outline:none}
-.btn-wii:active{transform:translateY(3px);box-shadow:0 1px 0 #d9dde0}
-.btn-wii.laranja{color:var(--laranja-esc)}
+.btn-wii:hover,.btn-wii:focus-visible{border-color:var(--laranja);box-shadow:0 4px 0 var(--btn-sombra),0 0 0 5px rgba(255,135,5,.25),0 10px 20px rgba(0,0,0,.1);outline:none}
+.btn-wii:active{transform:translateY(3px);box-shadow:0 1px 0 var(--btn-sombra)}
+.btn-wii.laranja{color:var(--laranja-texto)}
 .btn-wii[aria-disabled="true"]{opacity:.55;pointer-events:none}
 .btn-wii svg{width:22px;height:22px;flex:none}
 
@@ -104,7 +221,7 @@ img{display:block;max-width:100%}
   position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;overflow:hidden;
   background:
     radial-gradient(900px 520px at 50% -5%,rgba(255,135,5,.16),transparent 65%),
-    repeating-linear-gradient(180deg,#fff 0 3px,#f1f2f3 3px 4px);
+    repeating-linear-gradient(180deg,var(--inicio-a) 0 3px,var(--inicio-b) 3px 4px);
   transition:opacity .6s ease,transform .6s ease,visibility .6s;
 }
 #inicio.sumir{opacity:0;visibility:hidden;transform:scale(1.1)}
@@ -117,7 +234,7 @@ img{display:block;max-width:100%}
 @keyframes sobe{from{opacity:0;transform:translateY(22px) scale(.96)}}
 
 .foto-inicio{position:relative;width:170px;height:170px;margin-bottom:8px}
-.foto-inicio img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:50%;border:6px solid #fff;box-shadow:0 0 0 5px var(--laranja),0 14px 30px rgba(229,111,0,.3)}
+.foto-inicio img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:50%;border:6px solid var(--card);box-shadow:0 0 0 5px var(--laranja),0 14px 30px rgba(229,111,0,.3)}
 .foto-inicio::before,.foto-inicio::after{ /* ondas saindo da foto */
   content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid var(--laranja);opacity:0;animation:onda 3.2s ease-out infinite;
 }
@@ -131,26 +248,28 @@ img{display:block;max-width:100%}
 
 .btn-start{
   position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;
-  width:min(400px,86vw);height:84px;border-radius:24px;font-size:1.5rem;font-weight:900;color:var(--laranja-esc);
-  background:linear-gradient(#fff 0%,#fff 50%,#eef0f2 100%);border:5px solid var(--laranja);
-  box-shadow:0 6px 0 #d9dde0,0 0 0 0 rgba(255,135,5,.35),0 14px 28px rgba(229,111,0,.2);
+  width:min(400px,86vw);height:84px;border-radius:24px;font-size:1.5rem;font-weight:900;color:var(--laranja-texto);
+  background:linear-gradient(var(--card) 0%,var(--card) 50%,var(--card-base) 100%);border:5px solid var(--laranja);
+  box-shadow:0 6px 0 var(--btn-sombra),0 0 0 0 rgba(255,135,5,.35),0 14px 28px rgba(229,111,0,.2);
   animation:convite 2.2s ease-in-out infinite;transition:transform .15s;
 }
 .btn-start svg{width:30px;height:30px}
 .btn-start:hover,.btn-start:focus-visible{transform:scale(1.04);outline:none;border-color:var(--laranja-esc)}
-.btn-start:active{transform:translateY(4px);box-shadow:0 2px 0 #d9dde0}
-@keyframes convite{50%{box-shadow:0 6px 0 #d9dde0,0 0 0 12px rgba(255,135,5,.14),0 14px 28px rgba(229,111,0,.2)}}
+.btn-start:active{transform:translateY(4px);box-shadow:0 2px 0 var(--btn-sombra)}
+@keyframes convite{50%{box-shadow:0 6px 0 var(--btn-sombra),0 0 0 12px rgba(255,135,5,.14),0 14px 28px rgba(229,111,0,.2)}}
 .btn-start .dedo{position:absolute;right:-30px;bottom:-26px;width:58px;height:58px;pointer-events:none;animation:apontar 1.2s ease-in-out infinite;filter:drop-shadow(0 4px 4px rgba(0,0,0,.2))}
 @keyframes apontar{50%{transform:translate(-5px,-6px)}}
 
 /* trilha: mostra de relance o que existe lá dentro (sem texto longo) */
 .trilha{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px}
-.passo-chip{display:flex;align-items:center;gap:9px;font-size:.92rem;font-weight:800;color:var(--texto);background:#fff;border:3px solid #e1e4e7;border-radius:999px;padding:6px 16px 6px 8px;box-shadow:0 3px 0 #e7e9eb}
+.passo-chip{display:flex;align-items:center;gap:9px;font-size:.92rem;font-weight:800;color:var(--texto);background:var(--card);border:3px solid var(--linha-card);border-radius:999px;padding:6px 16px 6px 8px;box-shadow:0 3px 0 var(--chip-sombra)}
 .passo-chip i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--laranja);color:#fff;font-style:normal;font-weight:900;font-size:.9rem}
 .passo-chip svg{width:18px;height:18px}
 .trilha .seta-t{color:var(--borda);font-size:1.3rem;font-weight:900}
 
 .onda-rodape{position:absolute;left:0;right:0;bottom:0;height:120px;width:100%;pointer-events:none}
+.onda-rodape .onda-fundo{fill:var(--onda)}
+.onda-rodape .onda-linha{fill:none;stroke:var(--laranja);stroke-width:4}
 
 /* ================================================================
    MENU PRINCIPAL
@@ -160,10 +279,10 @@ img{display:block;max-width:100%}
 .marca{font-weight:900;font-size:1.05rem;color:var(--texto);letter-spacing:.2px}
 .marca span{color:var(--laranja)}
 .marca small{font-weight:500;color:var(--cinza);margin-left:6px}
-.dica-topo{display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:700;color:var(--cinza);background:#fff;border:2px solid #e3e6e8;border-radius:999px;padding:4px 14px 4px 8px}
+.dica-topo{display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:700;color:var(--cinza);background:var(--card);border:2px solid var(--linha-card);border-radius:999px;padding:4px 14px 4px 8px}
 .dica-topo img{width:24px;height:24px;animation:apontar 1.4s ease-in-out infinite}
 
-/* ---- Linhas guiadas ---- */
+/* ---- Linhas guiadas (desenhadas pelo JS a partir de LINHAS em dados.js) ---- */
 /* A largura se ajusta à altura da tela para as 3 linhas caberem sem rolar */
 .fila{
   width:min(1180px,94%,max(720px,calc((100vh - var(--barra) - 270px) * 8 / 3 + 56px)));
@@ -184,8 +303,8 @@ img{display:block;max-width:100%}
 .canal{
   position:relative;display:block;width:100%;aspect-ratio:16/10;padding:0;
   border-radius:22px;overflow:hidden;
-  background:#fafbfb;border:4px solid var(--borda);
-  box-shadow:0 6px 14px rgba(0,0,0,.08),inset 0 0 0 2px #fff;
+  background:var(--canal-fundo);border:4px solid var(--borda);
+  box-shadow:0 6px 14px rgba(0,0,0,.08),inset 0 0 0 2px var(--canal-inset);
   transition:transform .25s cubic-bezier(.3,1.5,.5,1),border-color .2s,box-shadow .25s;
   animation:entra-canal .55s cubic-bezier(.3,1.4,.5,1) backwards;
   animation-play-state:paused;      /* começa quando a tela de start fecha */
@@ -198,11 +317,11 @@ body.pronto .canal{animation-play-state:running}
 }
 .canal::after{ /* brilho de vidro no topo, igual aos canais do Wii */
   content:"";position:absolute;inset:0;pointer-events:none;border-radius:18px;
-  background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 38%);
+  background:linear-gradient(180deg,var(--brilho-vidro),rgba(255,255,255,0) 38%);
 }
 .rotulo{
   position:absolute;left:9px;bottom:8px;z-index:1;font-size:.74rem;font-weight:800;color:var(--texto);
-  background:rgba(255,255,255,.92);border-radius:999px;padding:2px 10px;box-shadow:0 2px 6px rgba(0,0,0,.15);
+  background:var(--rotulo-fundo);border-radius:999px;padding:2px 10px;box-shadow:0 2px 6px rgba(0,0,0,.15);
 }
 .adesivo{ /* selo "EM BREVE" no canto */
   position:absolute;top:8px;right:8px;z-index:1;font-size:.62rem;font-weight:900;letter-spacing:1px;color:#fff;
@@ -212,7 +331,7 @@ body.pronto .canal{animation-play-state:running}
 @keyframes pulsar{50%{transform:scale(1.08)}}
 
 /* ================================================================
-   ARTES DOS CANAIS — só fotos reais e canais de texto (sem desenhos)
+   ARTES DOS CANAIS — fotos, prints de tela e canais de texto
    (cqw = % da largura do canal: a mesma arte serve pequena e grande)
    ================================================================ */
 .arte{position:absolute;inset:0;display:block;container-type:inline-size;overflow:hidden}
@@ -221,66 +340,79 @@ body.pronto .canal{animation-play-state:running}
 .arte-mathuni img{animation:passeio 14s ease-in-out infinite alternate}
 @keyframes respira{to{transform:scale(1.08)}}
 @keyframes passeio{from{transform:scale(1.08) translateX(-2%)}to{transform:scale(1.08) translateX(2%)}}
-.arte-cifra .logo{position:absolute;left:0;right:0;bottom:9%;margin:auto;width:62%;height:auto;filter:drop-shadow(0 3px 8px rgba(0,0,0,.7));animation:balanca 3s ease-in-out infinite}
+
+/* foto com logo por cima (ex.: MathFund School) */
+.arte img.logo{position:absolute;left:0;right:0;bottom:21%;margin:auto;width:auto;height:75%;max-width:70%;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.7));animation:balanca 3s ease-in-out infinite}
 @keyframes balanca{50%{transform:rotate(-2deg) scale(1.03)}}
 
+/* prints de tela: computador + celular (ex.: Cifra-Dog) */
+.arte-disp{background:radial-gradient(120% 90% at 25% 15%,#4a281a,#170b07 70%)}
+.arte .disp-pc{
+  position:absolute;left:4cqw;top:50%;width:70cqw;height:auto;transform:translateY(-56%);
+  border-radius:1.4cqw;border:.5cqw solid rgba(255,255,255,.2);box-shadow:0 2cqw 5cqw rgba(0,0,0,.55);object-fit:cover;
+}
+.arte .disp-cel{
+  position:absolute;right:4cqw;top:50%;height:52cqw;width:auto;transform:translateY(-50%);
+  border-radius:3.4cqw;border:1cqw solid #0c0c0c;box-shadow:0 2cqw 5cqw rgba(0,0,0,.6);object-fit:cover;
+}
+
 /* Canal de texto branco (estilo "Internet Channel") */
-.arte-texto{display:grid;place-content:center;text-align:center;background:linear-gradient(#fff,#eef7ff 60%,#fff3e6)}
+.arte-texto{display:grid;place-content:center;text-align:center;background:linear-gradient(var(--arte-texto-1),var(--arte-texto-2) 60%,var(--arte-texto-3))}
 .arte-texto .t1{font-size:11cqw;font-weight:900;color:var(--laranja);line-height:1;letter-spacing:-.02em}
 .arte-texto .t2{font-size:6.5cqw;font-weight:800;color:var(--texto);margin-top:1.5cqw}
 .arte-texto .num{position:absolute;top:6cqw;right:6cqw;font-size:4.2cqw;font-weight:900;color:#fff;background:var(--laranja);border-radius:999px;padding:.6cqw 2.4cqw}
 .arte-texto.brilho::before{ /* reflexo que passa de tempos em tempos */
   content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);
+  background:linear-gradient(100deg,transparent,var(--reflexo),transparent);
   animation:reflexo 4.5s ease-in-out infinite;
 }
 @keyframes reflexo{0%,55%{left:-40%}100%{left:120%}}
 
 /* Canal de texto cinza com reflexo (estilo "Nintendo Channel") */
-.arte-gravado{display:grid;place-content:center;text-align:center;background:linear-gradient(#fff,#f1f2f3)}
+.arte-gravado{display:grid;place-content:center;text-align:center;background:linear-gradient(var(--arte-gravado-1),var(--arte-gravado-2))}
 .arte-gravado .t1{
-  font-size:9.5cqw;font-weight:900;color:#a7aeb4;line-height:1.05;
-  text-shadow:0 1px 0 #fff,0 -1px 0 rgba(0,0,0,.12);
-  -webkit-box-reflect:below -.6cqw linear-gradient(transparent 35%,rgba(255,255,255,.45));
+  font-size:9.5cqw;font-weight:900;color:var(--gravado-t1);line-height:1.05;
+  text-shadow:0 1px 0 var(--gravado-luz),0 -1px 0 var(--gravado-sombra);
+  -webkit-box-reflect:below -.6cqw linear-gradient(transparent 35%,var(--reflexo-gravado));
 }
-.arte-gravado .t2{font-size:4.4cqw;font-weight:800;color:var(--laranja);margin-top:12cqw;letter-spacing:.1em}
+.arte-gravado .t2{font-size:4.4cqw;font-weight:800;color:var(--laranja-texto);margin-top:12cqw;letter-spacing:.1em}
 
 /* Canais de contato: logo oficial + nome */
-.arte-rede{display:grid;place-content:center;justify-items:center;gap:2.5cqw;background:linear-gradient(#fff,#f3f5f6)}
+.arte-rede{display:grid;place-content:center;justify-items:center;gap:2.5cqw;background:linear-gradient(var(--arte-rede-1),var(--arte-rede-2))}
 .arte-rede svg{width:22cqw;height:22cqw}
+.arte-rede svg.ic-github{fill:var(--github)}
 .arte-rede .t2{font-size:6cqw;font-weight:900;color:var(--texto)}
 
 /* ================================================================
-   BARRA INFERIOR — compacta (curva do Wii + relógio de segmentos)
+   BARRA INFERIOR — compacta (curva do Wii + botões)
    ================================================================ */
 .barra{position:fixed;left:0;right:0;bottom:0;height:var(--barra);z-index:20;pointer-events:none}
 .barra svg.fundo{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 -3px 8px rgba(0,0,0,.06))}
 .barra *{pointer-events:auto}
 .barra svg.fundo,.barra svg.fundo *{pointer-events:none}
-.relogio{position:absolute;left:50%;top:24px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;height:34px}
-.relogio svg{height:100%;width:auto}
-.relogio .seg{fill:var(--cinza)}
-.relogio .apagado{fill:rgba(142,151,158,.08)}
-.dois-pontos{animation:piscar 1s steps(2) infinite}
-@keyframes piscar{50%{opacity:.4}}
-.data{position:absolute;left:50%;top:66px;transform:translateX(-50%);font-size:1.1rem;font-weight:700;color:var(--cinza);letter-spacing:.5px;white-space:nowrap}
+.barra .parada-1{stop-color:var(--barra-1)}
+.barra .parada-2{stop-color:var(--barra-2)}
+.barra .curva-linha{fill:none;stroke:var(--laranja);stroke-width:3}
 .redondo{
   position:absolute;top:30px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
-  background:radial-gradient(circle at 50% 35%,#fff,#eef0f2 70%);border:4px solid #d3d8db;
-  box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(255,135,5,.55),0 6px 14px rgba(0,0,0,.12);
+  background:radial-gradient(circle at 50% 35%,var(--redondo-1),var(--redondo-2) 70%);border:4px solid var(--redondo-borda);
+  box-shadow:0 0 0 2px var(--card),0 0 0 4px rgba(255,135,5,.55),0 6px 14px rgba(0,0,0,.12);
   transition:box-shadow .25s,transform .2s;
 }
-.redondo:hover,.redondo:focus-visible{transform:scale(1.07);outline:none;box-shadow:0 0 0 2px #fff,0 0 0 6px var(--laranja),0 8px 20px rgba(229,111,0,.3)}
+.redondo:hover,.redondo:focus-visible{transform:scale(1.07);outline:none;box-shadow:0 0 0 2px var(--card),0 0 0 6px var(--laranja),0 8px 20px rgba(229,111,0,.3)}
 .redondo.esq{left:3vw}
 .redondo.dir{right:3vw}
-.redondo .nome{font-size:.9rem;font-weight:900;color:#a3abb1;letter-spacing:.3px}
+.redondo .nome{font-size:.9rem;font-weight:900;color:var(--redondo-texto);letter-spacing:.3px}
 .redondo svg{width:32px;height:32px}
+.redondo .env-rect{fill:var(--card);stroke:var(--redondo-texto)}
+.redondo .env-seta{fill:none;stroke:var(--redondo-texto)}
 .mini-btn{
   position:absolute;top:52px;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
-  background:#fff;border:3px solid #d3d8db;font-weight:900;color:var(--cinza);transition:.2s;
+  background:var(--card);border:3px solid var(--redondo-borda);font-weight:900;color:var(--cinza);transition:.2s;
 }
 .mini-btn:hover,.mini-btn:focus-visible{border-color:var(--laranja);color:var(--laranja);outline:none}
 .mini-btn.som{left:calc(3vw + 80px)}
+.mini-btn.tema{right:calc(3vw + 80px)}   /* ao lado do botão "Fale comigo" */
 .mini-btn svg{width:20px;height:20px}
 .mini-btn.solto{position:fixed;top:16px;right:16px;left:auto;z-index:101}
 .mini-btn.solto::after{bottom:auto;top:calc(100% + 10px);transform:translate(-50%,-6px)}
@@ -290,7 +422,7 @@ body.pronto .canal{animation-play-state:running}
 [data-dica]::after{
   content:attr(data-dica);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,6px);
   width:max-content;max-width:230px;font-size:.8rem;font-weight:700;line-height:1.35;color:var(--texto);text-align:center;
-  background:#fff;border:3px solid var(--borda);border-radius:14px;padding:6px 12px;
+  background:var(--card);border:3px solid var(--borda);border-radius:14px;padding:6px 12px;
   box-shadow:0 8px 18px rgba(0,0,0,.12);opacity:0;pointer-events:none;transition:.2s;z-index:5;
 }
 [data-dica]:hover::after,[data-dica]:focus-visible::after{opacity:1;transform:translate(-50%,0)}
@@ -298,7 +430,7 @@ body.pronto .canal{animation-play-state:running}
 /* ================================================================
    TELA DO CANAL ABERTO
    ================================================================ */
-#zoom{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:60;overflow:hidden;transform-origin:0 0;background:#fff;pointer-events:none}
+#zoom{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:60;overflow:hidden;transform-origin:0 0;background:var(--card);pointer-events:none}
 #zoom[hidden]{display:none}
 
 #tela{
@@ -308,30 +440,37 @@ body.pronto .canal{animation-play-state:running}
 #tela[hidden]{display:none}
 .palco{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1.2fr) minmax(0,1fr) auto;gap:26px;align-items:center;padding:34px 20px 22px;width:min(1280px,100%);margin:0 auto}
 .preview{
-  position:relative;aspect-ratio:16/10;border-radius:30px;overflow:hidden;background:#fff;
-  border:6px solid #fff;box-shadow:0 0 0 3px var(--borda),0 22px 50px rgba(0,0,0,.14);
+  position:relative;aspect-ratio:16/10;border-radius:30px;overflow:hidden;background:var(--card);
+  border:6px solid var(--card);box-shadow:0 0 0 3px var(--borda),0 22px 50px rgba(0,0,0,.14);
 }
 .info{
-  align-self:center;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px;justify-content:center;
-  background:#fff;border:3px solid #e3e6e8;border-radius:26px;padding:26px 26px;
+  align-self:center;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px;justify-content:flex-start;
+  background:var(--card);border:3px solid var(--linha-card);border-radius:26px;padding:26px 26px;
   box-shadow:0 12px 30px rgba(0,0,0,.06);
 }
-.info .selo{align-self:flex-start;font-size:.7rem;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:var(--laranja-esc);background:#fff1e2;border:2px solid #ffd3a6;border-radius:999px;padding:3px 12px}
+/* centraliza o conteúdo curto, mas deixa o longo rolar desde o topo */
+.info>:first-child{margin-top:auto}
+.info>:last-child{margin-bottom:auto}
+.info .selo{align-self:flex-start;font-size:.7rem;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:var(--laranja-texto);background:var(--selo-fundo);border:2px solid var(--selo-borda);border-radius:999px;padding:3px 12px}
 .info h2{font-size:clamp(1.4rem,2.6vw,2.1rem);line-height:1.15;letter-spacing:-.3px}
-.info p{line-height:1.65;color:#5a636b}
-.info .email-grande{font-size:1.15rem;font-weight:900;color:var(--laranja-esc);word-break:break-all}
+.info p{line-height:1.65;color:var(--texto-2)}
+.info .email-grande{font-size:1.15rem;font-weight:900;color:var(--laranja-texto);word-break:break-all}
 .tags{display:flex;flex-wrap:wrap;gap:7px}
-.tag{font-size:.78rem;font-weight:800;color:var(--laranja-esc);background:#fff;border:2px solid #ffd3a6;border-radius:999px;padding:2px 11px}
-.progresso{height:16px;border-radius:999px;background:#eef0f2;border:2px solid #dfe3e6;overflow:hidden}
+.tag{font-size:.78rem;font-weight:800;color:var(--laranja-texto);background:var(--card);border:2px solid var(--selo-borda);border-radius:999px;padding:2px 11px}
+.progresso{height:16px;border-radius:999px;background:var(--progresso-fundo);border:2px solid var(--progresso-borda);overflow:hidden}
 .progresso div{height:100%;width:0;border-radius:999px;background:linear-gradient(var(--laranja-claro),var(--laranja-esc));box-shadow:inset 0 3px 0 rgba(255,255,255,.45);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .progresso-txt{font-size:.82rem;font-weight:800;color:var(--cinza);margin-bottom:4px}
 .grupos{display:grid;gap:12px}
 .grupo h3{font-size:.95rem;display:flex;align-items:center;gap:8px}
 .grupo h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--laranja)}
 .grupo small{display:block;color:var(--cinza);font-size:.8rem;margin:1px 0 7px}
+.grupo .cv-texto{font-size:.92rem;line-height:1.55;margin-top:4px}
+.cv-item{display:grid;gap:1px;margin-top:6px}
+.cv-item b{font-size:.9rem}
+.cv-item span{font-size:.82rem;color:var(--cinza);font-weight:700}
 .lista-links{list-style:none;display:grid;gap:8px}
-.lista-links a{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;background:#f6f7f8;border:2px solid #eceef0;border-radius:12px;padding:9px 14px;transition:.2s}
-.lista-links a:hover{border-color:var(--laranja);color:var(--laranja-esc)}
+.lista-links a{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;background:var(--suave);border:2px solid var(--suave-borda);border-radius:12px;padding:9px 14px;transition:.2s}
+.lista-links a:hover{border-color:var(--laranja);color:var(--laranja-texto)}
 
 .seta{width:64px;height:110px;display:grid;place-items:center;border-radius:20px;transition:transform .2s}
 .seta svg{width:44px;height:64px;filter:drop-shadow(0 4px 6px rgba(229,111,0,.35))}
@@ -340,7 +479,7 @@ body.pronto .canal{animation-play-state:running}
 
 .barra-canal{
   flex:none;height:128px;display:flex;align-items:center;justify-content:center;gap:clamp(16px,6vw,90px);
-  background:linear-gradient(#fdfdfd,#e9ecee);border-top:4px solid var(--laranja);
+  background:linear-gradient(var(--barra-canal-1),var(--barra-canal-2));border-top:4px solid var(--laranja);
   box-shadow:0 -6px 18px rgba(0,0,0,.06);
 }
 .palco.sai-esq .preview,.palco.sai-esq .info{animation:sai-esq .22s ease-in both}
@@ -370,13 +509,12 @@ body.pronto .canal{animation-play-state:running}
   .rotulo{font-size:.68rem;left:7px;bottom:6px}
   .fila-titulo .num{width:30px;height:30px}
   .fila-titulo h2{font-size:1rem}
-  .relogio{top:18px;height:28px}
-  .data{top:52px;font-size:.95rem}
   .redondo{top:24px;width:52px;height:52px;border-width:3px}
   .redondo .nome{font-size:.72rem}
   .redondo svg{width:26px;height:26px}
   .mini-btn{top:40px;width:34px;height:34px}
   .mini-btn.som{left:calc(3vw + 66px)}
+  .mini-btn.tema{right:calc(3vw + 66px)}
   .dica-topo{font-size:.76rem}
   .foto-inicio{width:140px;height:140px}
   .btn-start{height:72px;font-size:1.3rem}
@@ -425,13 +563,14 @@ body.pronto .canal{animation-play-state:running}
   </div>
 
   <svg class="onda-rodape" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 70 H290 C350 70 360 100 430 100 H570 C640 100 650 70 710 70 H1000 V120 H0Z" fill="#f4f5f6"/>
-    <path d="M0 70 H290 C350 70 360 100 430 100 H570 C640 100 650 70 710 70 H1000" fill="none" stroke="#ff8705" stroke-width="4" vector-effect="non-scaling-stroke"/>
+    <path class="onda-fundo" d="M0 70 H290 C350 70 360 100 430 100 H570 C640 100 650 70 710 70 H1000 V120 H0Z"/>
+    <path class="onda-linha" d="M0 70 H290 C350 70 360 100 430 100 H570 C640 100 650 70 710 70 H1000" vector-effect="non-scaling-stroke"/>
   </svg>
 </div>
 
 <!-- ================================================================
-     MENU PRINCIPAL — 3 linhas, cada uma com um assunto
+     MENU PRINCIPAL — as linhas são desenhadas pelo JS a partir de
+     LINHAS e CANAIS (arquivo dados.js). Não precisa editar aqui.
      ================================================================ -->
 <main id="menu">
   <div class="menu-topo">
@@ -440,84 +579,18 @@ body.pronto .canal{animation-play-state:running}
   </div>
   <h1 class="so-leitor">Portfólio de Rafael Simão Carneiro — menu de canais</h1>
 
-  <!-- ================================================================
-       ✏️ EDITE [GRADE] — as 3 linhas do menu
-       • data-canal="id" liga o quadrado ao texto em CANAIS (no JS)
-       • Para trocar a ordem, mude os <button> de lugar
-       • Para mudar o título de uma linha, edite o <h2> e o <p>
-       • Estilos de quadrado sem foto: "arte-texto" (branco) e "arte-gravado" (cinza)
-       ================================================================ -->
-
-  <!-- LINHA 1 · QUEM SOU EU -->
-  <section class="fila" aria-labelledby="f1">
-    <header class="fila-titulo"><span class="num" aria-hidden="true">1</span><div><h2 id="f1">Quem sou eu</h2><p>Minha história, habilidades e música</p></div></header>
-    <div class="grade">
-      <button class="canal" data-canal="sobre" type="button">
-        <span class="arte arte-foto"><img src="img/rafael.jpg" alt=""></span><span class="rotulo">Sobre mim</span>
-      </button>
-      <button class="canal" data-canal="formacao" type="button" aria-label="Formação">
-        <span class="arte arte-gravado"><span class="t1">Formação</span><span class="t2">INFORMÁTICA</span></span>
-      </button>
-      <button class="canal" data-canal="skills" type="button" aria-label="Skills">
-        <span class="arte arte-texto brilho"><span class="t1">Skills</span><span class="t2">habilidades</span></span>
-      </button>
-      <button class="canal" data-canal="duo" type="button" aria-label="Duo Gêmeos">
-        <span class="arte arte-gravado"><span class="t1">Duo<br>Gêmeos</span><span class="t2">MÚSICA</span></span>
-      </button>
-      <button class="canal" data-canal="video" type="button" aria-label="Vídeo e Foto">
-        <span class="arte arte-texto"><span class="t1">Vídeo</span><span class="t2">&amp; Foto</span></span>
-      </button>
-    </div>
-  </section>
-
-  <!-- LINHA 2 · MEUS PROJETOS -->
-  <section class="fila" aria-labelledby="f2">
-    <header class="fila-titulo"><span class="num" aria-hidden="true">2</span><div><h2 id="f2">Meus projetos</h2><p>Jogos e sites que eu criei</p></div></header>
-    <div class="grade">
-      <button class="canal" data-canal="mathuni" type="button">
-        <span class="arte arte-mathuni"><img src="img/mathuni.jpg" alt=""></span><span class="adesivo">EM BREVE</span><span class="rotulo">MathUni</span>
-      </button>
-      <button class="canal" data-canal="mathfund" type="button">
-        <span class="arte"><img src="img/mathfund.jpg" alt=""></span><span class="rotulo">MathFund</span>
-      </button>
-      <button class="canal" data-canal="school" type="button" aria-label="MathFund School">
-        <span class="arte arte-texto brilho"><span class="num">1.5</span><span class="t1">MathFund</span><span class="t2">School</span></span>
-      </button>
-      <button class="canal" data-canal="cifradog" type="button">
-        <span class="arte arte-cifra"><img src="img/cifradog.jpg" alt=""><img class="logo" src="img/cifradog-logo.png" alt=""></span><span class="rotulo">Cifra-Dog</span>
-      </button>
-      <button class="canal" data-canal="mario" type="button" aria-label="Mario e DK Jr.">
-        <span class="arte arte-gravado"><span class="t1">Mario &amp;<br>DK Jr.</span><span class="t2">ESTRUTURA DE DADOS</span></span>
-      </button>
-    </div>
-  </section>
-
-  <!-- LINHA 3 · FALE COMIGO -->
-  <section class="fila" aria-labelledby="f3">
-    <header class="fila-titulo"><span class="num" aria-hidden="true">3</span><div><h2 id="f3">Fale comigo</h2><p>Escolha por onde conversar</p></div></header>
-    <div class="grade tres">
-      <button class="canal" data-canal="whatsapp" type="button" aria-label="WhatsApp">
-        <span class="arte arte-rede"><svg viewBox="0 0 24 24"><use href="#i-whats"/></svg><span class="t2">WhatsApp</span></span>
-      </button>
-      <button class="canal" data-canal="linkedin" type="button" aria-label="LinkedIn">
-        <span class="arte arte-rede"><svg viewBox="0 0 24 24"><use href="#i-linkedin"/></svg><span class="t2">LinkedIn</span></span>
-      </button>
-      <button class="canal" data-canal="github" type="button" aria-label="GitHub">
-        <span class="arte arte-rede"><svg viewBox="0 0 24 24" fill="#24292f"><use href="#i-github"/></svg><span class="t2">GitHub</span></span>
-      </button>
-    </div>
-  </section>
+  <div id="linhas" style="display:contents"></div>
 </main>
 
 <!-- ================================================================
-     BARRA INFERIOR (compacta) — curva do Wii, relógio, atalhos
+     BARRA INFERIOR (compacta) — curva do Wii e atalhos
      Para ficar ainda menor, diminua --barra no :root
      ================================================================ -->
 <div class="barra">
   <svg class="fundo" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="g-barra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdfd"/><stop offset="1" stop-color="#e3e7ea"/></linearGradient></defs>
+    <defs><linearGradient id="g-barra" x1="0" y1="0" x2="0" y2="1"><stop class="parada-1" offset="0"/><stop class="parada-2" offset="1"/></linearGradient></defs>
     <path d="M0 22 H290 C350 22 360 60 430 60 H570 C640 60 650 22 710 22 H1000 V100 H0Z" fill="url(#g-barra)"/>
-    <path d="M0 22 H290 C350 22 360 60 430 60 H570 C640 60 650 22 710 22 H1000" fill="none" stroke="#ff8705" stroke-width="3" vector-effect="non-scaling-stroke"/>
+    <path class="curva-linha" d="M0 22 H290 C350 22 360 60 430 60 H570 C640 60 650 22 710 22 H1000" vector-effect="non-scaling-stroke"/>
   </svg>
 
   <button class="redondo esq" id="btn-sobre" type="button" data-dica="Sobre mim" aria-label="Sobre mim"><span class="nome">Rafael</span></button>
@@ -525,11 +598,12 @@ body.pronto .canal{animation-play-state:running}
     <svg viewBox="0 0 24 24" fill="currentColor"></svg>
   </button>
 
-  <div class="relogio" id="relogio" role="img" aria-label="Relógio"></div>
-  <div class="data" id="data"></div>
-
+  <!-- tema claro/escuro: ao lado do botão "Fale comigo" -->
+  <button class="mini-btn tema" id="btn-tema" type="button" data-dica="Mudar para tema escuro" aria-label="Mudar para tema escuro">
+    <svg viewBox="0 0 24 24" fill="currentColor"></svg>
+  </button>
   <button class="redondo dir" id="btn-contato" type="button" data-dica="Fale comigo (WhatsApp)" aria-label="Fale comigo">
-    <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="4" y="4" width="56" height="40" rx="7" fill="#fff" stroke="#a3abb1" stroke-width="4"/><path d="m7 9 25 19L57 9" fill="none" stroke="#a3abb1" stroke-width="4" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 64 48" aria-hidden="true"><rect class="env-rect" x="4" y="4" width="56" height="40" rx="7" stroke-width="4"/><path class="env-seta" d="m7 9 25 19L57 9" stroke-width="4" stroke-linejoin="round"/></svg>
   </button>
 </div>
 
@@ -570,179 +644,67 @@ body.pronto .canal{animation-play-state:running}
 </svg>
 
 <script>
-/* ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-   ┃ ✏️ EDITE [CONTATOS] — links usados no site inteiro              ┃
-   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛ */
-const CONTATOS = {
-  whatsapp:  "https://wa.me/5519992844331?text=Ol%C3%A1%20Rafael!%20Vi%20seu%20portf%C3%B3lio.",
-  email:     "rolfis19@gmail.com",
-  github:    "https://github.com/rolfis-rafael",
-  linkedin:  "https://www.linkedin.com/in/rafael-simao-carneiro",
-  instagram: "https://www.instagram.com/rafaelsimao25",
-  duo:       "https://www.instagram.com/duo_gemeos"
-};
-
-/* ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-   ┃ ✏️ EDITE [SKILLS] — grupos de habilidades                       ┃
-   ┃ "onde" diz onde você usou (evita ficar genérico)                ┃
-   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛ */
-const SKILLS = [
-  { nome:"Web",          onde:"MathUni, MathFund e Cifra-Dog",                  itens:["JavaScript","PHP","MySQL","HTML","CSS","Responsivo"] },
-  { nome:"Jogos",        onde:"Chefes, minigames e combate do MathUni",         itens:["Canvas 2D","Sprites","Controles touch","Game design","Otimização"] },
-  { nome:"Programação",  onde:"Trabalhos da faculdade e ferramentas próprias",  itens:["Java","Python","C","Estruturas de dados","POO / SOLID"] },
-  { nome:"Ferramentas",  onde:"Do código local até o site no ar",               itens:["Git & GitHub","XAMPP","Hospedagem web","Netlify"] },
-  { nome:"Áudio",        onde:"Produção musical e trilhas dos jogos",           itens:["Reaper","Mixagem","Produção musical","Voz e violão"] },
-  { nome:"Visual",       onde:"+6 anos editando vídeo e foto",                  itens:["Edição de vídeo","Edição de foto","Web design","Anúncios em vídeo"] }
-];
-
-/* ✏️ EDITE [MATHUNI] — porcentagem da barra (0–100) */
-const MATHUNI_PROGRESSO = 90;
-
-/* ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-   ┃ ✏️ EDITE [CANAIS] — o que aparece quando cada canal abre        ┃
-   ┃  selo   → etiqueta laranja em cima do título                    ┃
-   ┃  titulo → nome grande                                           ┃
-   ┃  texto  → descrição (pode usar <p>, <b>…)                       ┃
-   ┃  tags   → tecnologias                                           ┃
-   ┃  botao  → { texto, link }  abre um site                         ┃
-   ┃           { texto, canal } pula para outro canal                ┃
-   ┃           { texto, desativado:true } botão apagado ("em breve") ┃
-   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛ */
-const CANAIS = {
-  /* ───── LINHA 1 · QUEM SOU EU ───── */
-  sobre: {
-    selo: "Quem sou eu",
-    titulo: "Rafael Simão Carneiro",
-    texto: `<p><b>Desenvolvedor web &amp; de jogos educativos · Músico.</b></p>
-            <p>Crio jogos de navegador que ensinam matemática sem parecer aula e sites completos com PHP, MySQL e JavaScript.
-            Técnico em Informática para Internet, com mais de 6 anos editando vídeo e foto e produzindo música.</p>`,
-    tags: ["Jogos educativos","Web","Música"],
-    botao: { texto: "Ver meus projetos", canal: "mathuni" }
-  },
-  formacao: {
-    selo: "Formação",
-    titulo: "Formação",
-    texto: `<p>Técnico em Informática para Internet.</p>
-            <p>Na faculdade, estudo sistemas operacionais, algoritmos, estruturas de dados e orientação a objetos, com trabalhos em Java, C e Python.</p>`, // ✏️ EDITE: curso/instituição, se quiser
-    tags: ["Java","C","Python","Algoritmos","POO / SOLID"],
-    botao: { texto: "Ver o Mario & DK Jr.", canal: "mario" }
-  },
-  skills: {
-    selo: "Inventário",
-    titulo: "Skills",
-    texto: "",            // montado sozinho a partir de SKILLS
-    tags: [],
-    botao: { texto: "Ver meus projetos", canal: "mathuni" }
-  },
-  duo: {
-    selo: "Música",
-    titulo: "Duo Gêmeos",
-    texto: `<p>Fora do código, eu faço música: tenho uma dupla musical com o meu irmão gêmeo. Acompanhe no Instagram.</p>`,
-    tags: ["Música","Dupla"],
-    botao: { texto: "Abrir Instagram", link: CONTATOS.duo }
-  },
-  video: {
-    selo: "Visual",
-    titulo: "Vídeo & Foto",
-    texto: `<p>Mais de 6 anos editando fotos e vídeos, criando conteúdo para projetos pessoais e corporativos.</p>`,
-    tags: ["Edição de vídeo","Edição de foto","Web design"],
-    botao: { texto: "Ver skills", canal: "skills" }
-  },
-
-  /* ───── LINHA 2 · MEUS PROJETOS ───── */
-  mathuni: {
-    selo: "Em breve · em desenvolvimento",
-    titulo: "MathUni",
-    texto: `<p>Meu maior projeto. Um jogo de navegador em que o aluno explora a Ilha do Farol, enfrenta chefes do folclore brasileiro
-            (Cuca, Saci, Iara, Mula…) e pratica matemática do ensino médio em minigames, sem a matéria "na cara".</p>
-            <p>Tem dificuldade adaptativa, missões, inventário, controles pensados para o polegar no celular e guia para professores alinhado à BNCC.</p>`,
-    tags: ["PHP","JavaScript","Canvas","Mobile-first","Game design"],
-    progresso: MATHUNI_PROGRESSO,
-    botao: { texto: "Em breve", desativado: true }   // ✏️ EDITE [MATHUNI]: quando lançar → { texto:"Jogar agora", link:"https://mathuni.com" }
-  },
-  mathfund: {
-    selo: "Primeira versão",
-    titulo: "MathFund",
-    texto: `<p>Onde tudo começou: o primeiro jogo de matemática no navegador, com unidades de fases numeradas, a raposa como mascote e cenário de praia.</p>
-            <p>Foi a base que evoluiu para o MathFund School e depois para o MathUni.</p>`,
-    tags: ["PHP","JavaScript","HTML/CSS"],
-    botao: { texto: "Abrir site", link: "https://mathfund.rf.gd" }
-  },
-  school: {
-    selo: "MathFund 1.5 · para escolas",
-    titulo: "MathFund School",
-    texto: `<p>Evolução do MathFund pensada para a escola: sistema de conquistas, notas, troféus e ranking, com interface renovada.</p>
-            <p>São 50 fases em 5 unidades, 99 questões e chefes nas fases 5 e 10. Roda no XAMPP, com MySQL opcional.</p>`,
-    tags: ["PHP","MySQL","JavaScript","CSS"],
-    botao: { texto: "Repositório", link: "https://github.com/rolfis-rafael/MATHFUND-School" }
-  },
-  cifradog: {
-    selo: "Plataforma web",
-    titulo: "Cifra-Dog",
-    texto: `<p>Plataforma de cifras para o público em geral: cadastro e login, perfil, adicionar músicas, busca com sugestões e avaliações das cifras.</p>`,
-    tags: ["PHP","MySQL","HTML/CSS","JavaScript"],
-    botao: { texto: "Repositório", link: "https://github.com/rolfis-rafael/Cifra-Dog" }
-  },
-  mario: {
-    selo: "Faculdade · Estrutura de Dados",
-    titulo: "Mario & DK Jr.",
-    texto: `<p>Minigame inspirado em Super Mario Bros e DK Jr., feito para o trabalho de Estrutura de Dados sobre pilha de execução,
-            usando a engine JSGE do professor David Buzatto.</p>`,
-    tags: ["Java","Pilha de execução","JSGE"],
-    botao: { texto: "Repositório", link: "https://github.com/rolfis-rafael/Mario-e-DK-Jr.-JOGO-ESTRUTURA-DE-DADOS-" }
-  },
-
-  /* ───── LINHA 3 · FALE COMIGO ───── */
-  whatsapp: {
-    selo: "Contato · o mais rápido",
-    titulo: "WhatsApp",
-    texto: `<p>Mensagem direta: o jeito mais rápido de falar comigo.</p>
-            <p>Aberto a estágio, freelas de sites e parcerias em jogos educativos ou música.</p>`, // ✏️ EDITE: o que você procura
-    tags: [],
-    botao: { texto: "Abrir WhatsApp", link: CONTATOS.whatsapp }
-  },
-  email: {
-    selo: "Contato · formal",
-    titulo: "E-mail",
-    texto: `<p>Para propostas e assuntos mais formais.</p><p class="email-grande">${CONTATOS.email}</p>`,
-    tags: [],
-    botao: { texto: "Enviar e-mail", link: "mailto:" + CONTATOS.email }
-  },
-  linkedin: {
-    selo: "Rede profissional",
-    titulo: "LinkedIn",
-    texto: `<p>Meu currículo e minhas experiências. Bora conectar!</p>`,
-    tags: [],
-    botao: { texto: "Abrir LinkedIn", link: CONTATOS.linkedin }
-  },
-  github: {
-    selo: "Código",
-    titulo: "GitHub",
-    texto: `<p>Onde fica o código dos meus projetos:</p>
-            <ul class="lista-links">
-              <li><a href="https://github.com/rolfis-rafael/MATHFUND-School" target="_blank" rel="noopener">MATHFUND-School <span>↗</span></a></li>
-              <li><a href="https://github.com/rolfis-rafael/Cifra-Dog" target="_blank" rel="noopener">Cifra-Dog <span>↗</span></a></li>
-              <li><a href="https://github.com/rolfis-rafael/Mario-e-DK-Jr.-JOGO-ESTRUTURA-DE-DADOS-" target="_blank" rel="noopener">Mario e DK Jr. <span>↗</span></a></li>
-            </ul>`,
-    tags: [],
-    botao: { texto: "Abrir GitHub", link: CONTATOS.github }
-  },
-  instagram: {
-    selo: "Perfil pessoal",
-    titulo: "Instagram",
-    texto: `<p>Meu perfil pessoal, com bastidores e música.</p>`,
-    tags: [],
-    botao: { texto: "Abrir Instagram", link: CONTATOS.instagram }
-  }
-};
-
 /* ================================================================
-   Daqui para baixo é o "motor" do menu — não precisa mexer
+   Daqui para baixo é o "motor" do menu — não precisa mexer.
+   (Todo o conteúdo editável está no dados.js)
    ================================================================ */
 const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = s => document.querySelector(s);
-const ORDEM = [...document.querySelectorAll(".fila [data-canal]")].map(b => b.dataset.canal);
 const doCanal = id => document.querySelector(`.fila [data-canal="${id}"]`);
+
+/* ---------- Textos montados a partir de dados.js ---------- */
+// Canal Skills ← SKILLS
+CANAIS.skills.texto = '<div class="grupos">' + SKILLS.map(g =>
+  `<div class="grupo"><h3>${g.nome}</h3><small>${g.onde}</small><div class="tags">${g.itens.map(i => `<span class="tag">${i}</span>`).join("")}</div></div>`
+).join("") + "</div>";
+
+// Canal Currículo ← CURRICULO
+(function(){
+  const lista = itens => itens.map(i => `<div class="cv-item"><b>${i.titulo}</b><span>${i.detalhe}</span></div>`).join("");
+  const secao = (titulo, corpo) => `<div class="grupo"><h3>${titulo}</h3>${corpo}</div>`;
+  CANAIS.curriculo.texto = '<div class="grupos">' +
+    secao("Resumo", `<p class="cv-texto">${CURRICULO.resumo}</p>`) +
+    secao("Formação", lista(CURRICULO.formacao)) +
+    secao("Experiência", lista(CURRICULO.experiencia)) +
+    secao("Projetos", lista(CURRICULO.projetos)) +
+    secao("Tecnologias", `<div class="tags" style="margin-top:7px">${CURRICULO.tecnologias.map(t => `<span class="tag">${t}</span>`).join("")}</div>`) +
+  "</div>";
+})();
+
+/* ---------- Desenha o menu: linhas (LINHAS) e quadrados (CANAIS) ---------- */
+const ICONES = { whats:"i-whats", linkedin:"i-linkedin", github:"i-github", insta:"i-insta", email:"i-email" };
+const ARTES = {
+  foto: a => `<span class="arte ${a.anim === "respira" ? "arte-foto" : a.anim === "passeio" ? "arte-mathuni" : ""}">` +
+             `<img src="${a.img}" alt="">${a.logo ? `<img class="logo" src="${a.logo}" alt="">` : ""}</span>`,
+  dispositivos: a => `<span class="arte arte-disp"><img class="disp-pc" src="${a.pc}" alt=""><img class="disp-cel" src="${a.celular}" alt=""></span>`,
+  texto: a => `<span class="arte arte-texto${a.brilho ? " brilho" : ""}">${a.num ? `<span class="num">${a.num}</span>` : ""}<span class="t1">${a.t1}</span><span class="t2">${a.t2}</span></span>`,
+  gravado: a => `<span class="arte arte-gravado"><span class="t1">${a.t1}</span><span class="t2">${a.t2}</span></span>`,
+  rede: a => `<span class="arte arte-rede"><svg viewBox="0 0 24 24" class="ic-${a.icone}"><use href="#${ICONES[a.icone]}"/></svg><span class="t2">${a.nome}</span></span>`
+};
+
+function criarQuadrado(id){
+  const c = CANAIS[id];
+  if (!c) { console.warn(`[portfólio] O canal "${id}" está em LINHAS, mas não existe em CANAIS (dados.js).`); return null; }
+  const a = c.arte, b = document.createElement("button");
+  b.className = "canal"; b.type = "button"; b.dataset.canal = id;
+  b.setAttribute("aria-label", a.rotulo || c.titulo);
+  b.innerHTML = ARTES[a.tipo](a) +
+    (a.selo   ? `<span class="adesivo">${a.selo}</span>` : "") +
+    (a.rotulo ? `<span class="rotulo">${a.rotulo}</span>` : "");
+  return b;
+}
+
+$("#linhas").innerHTML = "";
+LINHAS.forEach((linha, i) => {
+  const sec = document.createElement("section");
+  sec.className = "fila"; sec.setAttribute("aria-labelledby", "f" + (i + 1));
+  sec.innerHTML = `<header class="fila-titulo"><span class="num" aria-hidden="true">${i + 1}</span><div><h2 id="f${i + 1}">${linha.titulo}</h2><p>${linha.sub}</p></div></header>` +
+                  `<div class="grade${linha.colunas === 3 ? " tres" : ""}"></div>`;
+  linha.canais.forEach(id => { const q = criarQuadrado(id); if (q) sec.querySelector(".grade").appendChild(q); });
+  $("#linhas").appendChild(sec);
+});
+
+const ORDEM = [...document.querySelectorAll(".fila [data-canal]")].map(b => b.dataset.canal);
 let atual = null, ocupado = false, ultimoBotao = null;
 
 // Os quadrados aparecem em sequência, quando a tela de start fecha
@@ -795,6 +757,25 @@ document.addEventListener("pointerover", e => {
   if (agora - ultimoTick > 70) { ultimoTick = agora; som("tick"); }
 });
 
+/* ---------- Tema claro / escuro (o tema inicial já foi aplicado no <head>) ---------- */
+const COR_BARRA = { claro:"#f2f3f4", escuro:"#191919" };   // cor da barra do navegador no celular
+function atualizaTema(salvar){
+  const escuro = document.documentElement.dataset.tema === "escuro", b = $("#btn-tema");
+  const msg = escuro ? "Mudar para tema claro" : "Mudar para tema escuro";
+  b.dataset.dica = msg; b.setAttribute("aria-label", msg);
+  b.querySelector("svg").innerHTML = escuro
+    ? '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'  // sol: clique para clarear
+    : '<path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"/>';                                                                                                                                                       // lua: clique para escurecer
+  $("#meta-tema").setAttribute("content", COR_BARRA[escuro ? "escuro" : "claro"]);
+  if (salvar) { try { localStorage.setItem("menuTema", escuro ? "escuro" : "claro"); } catch(e) {} }
+}
+$("#btn-tema").addEventListener("click", e => {
+  e.stopPropagation();
+  document.documentElement.dataset.tema = document.documentElement.dataset.tema === "escuro" ? "claro" : "escuro";
+  atualizaTema(true); som("trocar");
+});
+atualizaTema(false);
+
 /* ---------- Tela de start ---------- */
 $("#menu").setAttribute("inert",""); $(".barra").setAttribute("inert","");
 $("#iniciar").focus();
@@ -806,31 +787,6 @@ $("#iniciar").addEventListener("click", () => {
   setTimeout(() => { $("#inicio").hidden = true; }, 700);
   setTimeout(() => document.querySelector(".fila .canal").focus({ preventScroll:true }), 500);
 });
-
-/* ---------- Relógio de segmentos (como o do Wii) ---------- */
-const SEGS = { a:"8,2,24,5", b:"33,8,5,25", c:"33,37,5,25", d:"8,63,24,5", e:"2,37,5,25", f:"2,8,5,25", g:"8,32.5,24,5" };
-const DIG = ["abcdef","bc","abdeg","abcdg","bcfg","acdfg","acdefg","abc","abcdefg","abcdfg"];
-function digito(n){
-  return '<svg viewBox="0 0 40 70" aria-hidden="true">' + Object.entries(SEGS).map(([s,r]) => {
-    const [x,y,w,h] = r.split(",");
-    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2.5" class="${DIG[n].includes(s) ? "seg" : "apagado"}"/>`;
-  }).join("") + "</svg>";
-}
-function relogio(){
-  const d = new Date(), hh = String(d.getHours()).padStart(2,"0"), mm = String(d.getMinutes()).padStart(2,"0");
-  $("#relogio").innerHTML = digito(+hh[0]) + digito(+hh[1]) +
-    '<svg viewBox="0 0 14 70" class="dois-pontos" aria-hidden="true"><circle cx="7" cy="24" r="4" class="seg"/><circle cx="7" cy="48" r="4" class="seg"/></svg>' +
-    digito(+mm[0]) + digito(+mm[1]);
-  $("#relogio").setAttribute("aria-label", "Agora são " + hh + ":" + mm);
-  const dias = ["dom","seg","ter","qua","qui","sex","sáb"];
-  $("#data").textContent = dias[d.getDay()] + " " + d.getDate() + "/" + (d.getMonth()+1);
-}
-relogio(); setInterval(relogio, 10000);
-
-/* ---------- Monta o texto do canal Skills a partir de SKILLS ---------- */
-CANAIS.skills.texto = '<div class="grupos">' + SKILLS.map(g =>
-  `<div class="grupo"><h3>${g.nome}</h3><small>${g.onde}</small><div class="tags">${g.itens.map(i => `<span class="tag">${i}</span>`).join("")}</div></div>`
-).join("") + "</div>";
 
 /* ---------- Monta o conteúdo de um canal ---------- */
 function preencher(id){
