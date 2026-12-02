@@ -61,7 +61,7 @@ const LINHAS = [
 
   { titulo: "Meus projetos",
     sub:    "Jogos e sites que eu criei",
-    canais: ["mathuni", "mathfund", "school", "cifradog", "mario"] },
+    canais: ["mathuni", "cyberriot", "mathfund", "school", "cifradog", "mario"] },
 
   { titulo: "Fale comigo",
     sub:    "Escolha por onde conversar",
@@ -77,6 +77,7 @@ const LINHAS = [
 const SKILLS = [
   { nome: "Web",          onde: "MathUni, MathFund e Cifra-Dog",                 itens: ["JavaScript","PHP","MySQL","HTML","CSS","Responsivo"] },
   { nome: "Jogos",        onde: "Chefes, minigames e combate do MathUni",        itens: ["Canvas 2D","Sprites","Controles touch","Game design","Otimização"] },
+  { nome: "Jogos 3D",     onde: "Movimentação, combate e direção artística do Cyber Riot", itens: ["Godot","GDScript","Blender","Modelagem low-poly","Animação 3D","Level design"] },
   { nome: "Programação",  onde: "Trabalhos da faculdade e ferramentas próprias", itens: ["Java","Python","C","Estruturas de dados","POO / SOLID"] },
   { nome: "Ferramentas",  onde: "Do código local até o site no ar",              itens: ["Git & GitHub","XAMPP","Hospedagem web","Netlify"] },
   { nome: "Áudio",        onde: "Produção musical e trilhas dos jogos",          itens: ["Reaper","Mixagem","Produção musical","Voz e violão"] },
@@ -100,12 +101,13 @@ const CURRICULO = {
     { titulo: "Técnico em Informática para Internet", detalhe: "Concluído" }          // ✏️ EDITE: escola e ano, se quiser
   ],
   experiencia: [
-    { titulo: "Desenvolvedor de jogos e sites",        detalhe: "Projetos próprios: MathUni, MathFund, MathFund School e Cifra-Dog" },
+    { titulo: "Desenvolvedor de jogos e sites",        detalhe: "Projetos próprios: MathUni, Cyber Riot, MathFund, MathFund School e Cifra-Dog" },
     { titulo: "Edição de vídeo e foto",                detalhe: "+6 anos, em projetos pessoais e corporativos" },
     { titulo: "Produção musical",                      detalhe: "Mixagem e produção no Reaper, além das trilhas dos jogos" }
   ],
   projetos: [
     { titulo: "MathUni",          detalhe: "Jogo de matemática para o ensino médio (em desenvolvimento)" },
+    { titulo: "Cyber Riot",       detalhe: "Jogo 3D de skate, combate e parkour com estética da era PS2 (em desenvolvimento)" },
     { titulo: "Cifra-Dog",        detalhe: "App de cifras e repertórios para quem toca ao vivo" },
     { titulo: "MathFund School",  detalhe: "Versão do MathFund para escolas, com conquistas" },
     { titulo: "Mario & DK Jr.",   detalhe: "Minigame em Java feito na faculdade (Estrutura de Dados)" }
@@ -219,6 +221,17 @@ const CANAIS = {
     tags:  ["PHP", "JavaScript", "Canvas", "Mobile-first", "Game design"],
     progresso: MATHUNI_PROGRESSO,
     botao: { texto: "Em breve", desativado: true }   // ✏️ EDITE: quando lançar → { texto:"Jogar agora", link:"https://mathuni.com" }
+  },
+
+  cyberriot: {
+    arte:   { tipo: "foto", img: "img/cyber-riot.webp", logo: "img/cyber-riot-logo.webp", rotulo: "CYbEr_RiOt" },
+    selo:   "Jogo 3D independente · em desenvolvimento",
+    titulo: "CYbEr_RiOt",
+    texto: `<p>Cyber Riot é um jogo de ação em 3D que mistura <b>skate, combate e parkour</b>. Você joga como Riot, uma skatista que emenda manobras e saltos para atravessar rampas, corrimãos e obstáculos e encara inimigos em fases urbanas inspiradas na era do PlayStation 2.</p>
+            <p>No projeto, trabalho na programação das mecânicas em Godot e na direção artística. Uso Blender para a modelagem e a animação low-poly e levo a estética Webcore e Y2K para os personagens, cenários e interface.</p>`,
+    tags:  ["Godot", "GDScript", "Blender", "Modelagem low-poly", "Animação 3D", "Game design", "Level design", "Direção artística"],
+    progresso: 17,
+    botao: { texto: "Ver captura do jogo", link: "img/cyber-riot.webp" }
   },
 
   mathfund: {
