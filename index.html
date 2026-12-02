@@ -456,6 +456,11 @@ body.pronto .canal{animation-play-state:running}
 .info p{line-height:1.65;color:var(--texto-2)}
 .info .email-grande{font-size:1.15rem;font-weight:900;color:var(--laranja-texto);word-break:break-all}
 .tags{display:flex;flex-wrap:wrap;gap:7px}
+.galeria-projeto{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px}
+.galeria-projeto a{display:block;overflow:hidden;border:2px solid var(--linha-card);border-radius:10px;background:var(--suave)}
+.galeria-projeto a:focus-visible{outline:2px solid var(--laranja-texto);outline-offset:2px}
+.galeria-projeto img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.arte-poster img{object-fit:contain}
 .tag{font-size:.78rem;font-weight:800;color:var(--laranja-texto);background:var(--card);border:2px solid var(--selo-borda);border-radius:999px;padding:2px 11px}
 .progresso{height:16px;border-radius:999px;background:var(--progresso-fundo);border:2px solid var(--progresso-borda);overflow:hidden}
 .progresso div{height:100%;width:0;border-radius:999px;background:linear-gradient(var(--laranja-claro),var(--laranja-esc));box-shadow:inset 0 3px 0 rgba(255,255,255,.45);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
@@ -674,7 +679,7 @@ CANAIS.skills.texto = '<div class="grupos">' + SKILLS.map(g =>
 /* ---------- Desenha o menu: linhas (LINHAS) e quadrados (CANAIS) ---------- */
 const ICONES = { whats:"i-whats", linkedin:"i-linkedin", github:"i-github", insta:"i-insta", email:"i-email" };
 const ARTES = {
-  foto: a => `<span class="arte ${a.anim === "respira" ? "arte-foto" : a.anim === "passeio" ? "arte-mathuni" : ""}">` +
+  foto: a => `<span class="arte ${a.anim === "respira" ? "arte-foto" : a.anim === "passeio" ? "arte-mathuni" : a.ajuste === "conter" ? "arte-poster" : ""}">` +
              `<img src="${a.img}" alt="">${a.logo ? `<img class="logo" src="${a.logo}" alt="">` : ""}</span>`,
   dispositivos: a => `<span class="arte arte-disp"><img class="disp-pc" src="${a.pc}" alt=""><img class="disp-cel" src="${a.celular}" alt=""></span>`,
   texto: a => `<span class="arte arte-texto${a.brilho ? " brilho" : ""}">${a.num ? `<span class="num">${a.num}</span>` : ""}<span class="t1">${a.t1}</span><span class="t2">${a.t2}</span></span>`,
@@ -803,7 +808,9 @@ function preencher(id){
      <h2 id="canal-titulo">${c.titulo}</h2>
      ${c.texto}
      ${c.progresso != null ? `<div><div class="progresso-txt">Desenvolvimento: ${c.progresso}%</div><div class="progresso"><div></div></div></div>` : ""}
-     ${c.tags.length ? `<div class="tags">${c.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>` : ""}`;
+     ${c.tags.length ? `<div class="tags">${c.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>` : ""}
+     ${c.galeria?.length ? `<div class="galeria-projeto" role="group" aria-label="Capturas do jogo">${c.galeria.map(({ img, alt }) =>
+       `<a href="${img}" target="_blank" rel="noopener"><img src="${img}" alt="${alt}" width="960" height="540" loading="lazy"></a>`).join("")}</div>` : ""}`;
   if (c.progresso != null) setTimeout(() => { const b = $("#info .progresso div"); if (b) b.style.width = c.progresso + "%"; }, 150);
   $("#info").scrollTop = 0;
 

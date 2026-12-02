@@ -76,8 +76,7 @@ const LINHAS = [
    ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛ */
 const SKILLS = [
   { nome: "Web",          onde: "MathUni, MathFund e Cifra-Dog",                 itens: ["JavaScript","PHP","MySQL","HTML","CSS","Responsivo"] },
-  { nome: "Jogos",        onde: "Chefes, minigames e combate do MathUni",        itens: ["Canvas 2D","Sprites","Controles touch","Game design","Otimização"] },
-  { nome: "Jogos 3D",     onde: "Movimentação, combate e direção artística do Cyber Riot", itens: ["Godot","GDScript","Blender","Modelagem low-poly","Animação 3D","Level design"] },
+  { nome: "Jogos",        onde: "Cyber Riot e MathUni",                         itens: ["Blender","Game design","GDScript","Godot","Canvas 2D","Sprites","Controles touch","Otimização"] },
   { nome: "Programação",  onde: "Trabalhos da faculdade e ferramentas próprias", itens: ["Java","Python","C","Estruturas de dados","POO / SOLID"] },
   { nome: "Ferramentas",  onde: "Do código local até o site no ar",              itens: ["Git & GitHub","XAMPP","Hospedagem web","Netlify"] },
   { nome: "Áudio",        onde: "Produção musical e trilhas dos jogos",          itens: ["Reaper","Mixagem","Produção musical","Voz e violão"] },
@@ -117,7 +116,7 @@ const CURRICULO = {
 
 
 /* ✏️ EDITE [MATHUNI] — porcentagem da barra (0–100) */
-const MATHUNI_PROGRESSO = 90;
+const MATHUNI_PROGRESSO = 97;
 
 
 /* ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
@@ -137,6 +136,7 @@ const MATHUNI_PROGRESSO = 90;
    ┃    titulo → nome grande                                         ┃
    ┃    texto  → descrição (pode usar <p>, <b>…)                     ┃
    ┃    tags   → tecnologias / destaques                             ┃
+   ┃    galeria → capturas com caminho (img) e descrição (alt)       ┃
    ┃    botao  → { texto, link }  abre um site                       ┃
    ┃             { texto, canal } pula para outro canal              ┃
    ┃             { texto, desativado:true } botão apagado ("em breve")┃
@@ -224,14 +224,19 @@ const CANAIS = {
   },
 
   cyberriot: {
-    arte:   { tipo: "foto", img: "img/cyber-riot.webp", logo: "img/cyber-riot-logo.webp", rotulo: "CYbEr_RiOt" },
+    arte:   { tipo: "foto", img: "img/cyber-riot-banner.webp", ajuste: "conter", rotulo: "CYbEr_RiOt" },
     selo:   "Jogo 3D independente · em desenvolvimento",
     titulo: "CYbEr_RiOt",
     texto: `<p>Cyber Riot é um jogo de ação em 3D que mistura <b>skate, combate e parkour</b>. Você joga como Riot, uma skatista que emenda manobras e saltos para atravessar rampas, corrimãos e obstáculos e encara inimigos em fases urbanas inspiradas na era do PlayStation 2.</p>
             <p>No projeto, trabalho na programação das mecânicas em Godot e na direção artística. Uso Blender para a modelagem e a animação low-poly e levo a estética Webcore e Y2K para os personagens, cenários e interface.</p>`,
     tags:  ["Godot", "GDScript", "Blender", "Modelagem low-poly", "Animação 3D", "Game design", "Level design", "Direção artística"],
     progresso: 17,
-    botao: { texto: "Ver captura do jogo", link: "img/cyber-riot.webp" }
+    galeria: [
+      { img: "img/cyber-riot-cidade.webp", alt: "Vista da Pista do Anúncio com o viaduto e os prédios altos ao fundo" },
+      { img: "img/cyber-riot-skate.webp", alt: "Riot com o skate ao lado dos corrimãos e rampas da pista" },
+      { img: "img/cyber-riot-personagens.webp", alt: "Riot e Trombadinha na pista de testes, cercada pelos prédios da cidade" }
+    ],
+    botao: { texto: "Abrir pôster", link: "img/cyber-riot-banner.webp" }
   },
 
   mathfund: {
