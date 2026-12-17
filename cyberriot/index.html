@@ -168,17 +168,63 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;opa
   background:#e8e9eee6;backdrop-filter:blur(8px);border-top:2px solid var(--azul);font-family:Sinal;font-size:12px}
 .tarefas .bandeja{margin-left:auto;padding:3px 10px;border:1px solid;border-color:#2b2d3a #fff #fff #2b2d3a}
 
+/* ===== APOIADORES / WISHLIST (bloco do topo) ===== */
+.apoio{max-width:1500px;margin:0 auto;padding:18px 18px 0}
+.apoio .jan{margin-bottom:0}
+.apoio .corpo{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;padding:14px}
+.apoio h2{font-family:Neon;font-weight:normal;font-size:clamp(28px,3.4vw,44px);line-height:.95;margin:0 0 8px;color:var(--preto);
+  text-shadow:2px 0 var(--magenta),-2px 0 var(--azul2)}
+.apoio p{margin:0 0 10px;line-height:1.4}
+.alerta-compra{background:var(--preto2);color:var(--branco);border:2px solid var(--acido);border-radius:6px;padding:9px 11px;font-size:14px;line-height:1.4;
+  box-shadow:4px 4px 0 var(--azul)}
+.alerta-compra b{color:var(--acido);font-weight:normal;font-family:Sinal}
+.meta-txt{display:flex;justify-content:space-between;font-family:Sinal;font-size:13px;margin-top:12px}
+.meta-barra{height:24px;border:2px solid;border-color:#2b2d3a #fff #fff #2b2d3a;background:#fff;margin:4px 0;position:relative}
+.meta-barra i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--azul) 0 10px,var(--azul2) 10px 12px,#fff0 12px 14px);transition:width 1s}
+.form-apoio{display:grid;gap:10px;align-content:start}
+.form-apoio label{font-family:Sinal;font-size:13px;display:grid;gap:4px}
+.form-apoio input[type=text],.form-apoio input[type=email]{font:16px Leitor,Tahoma,monospace;padding:11px 10px;min-height:46px;background:#fff;color:var(--preto);
+  border:2px solid;border-color:#2b2d3a #fff #fff #2b2d3a;border-radius:3px}
+.form-apoio .caixa{display:flex;gap:10px;align-items:flex-start;font-family:Leitor;font-size:14px;cursor:pointer;line-height:1.3}
+.form-apoio .caixa input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--azul)}
+.form-apoio :focus-visible,.bt-apoiar:focus-visible,#desce:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
+.bt-apoiar{font-family:Neon;font-size:24px;letter-spacing:1px;min-height:52px;color:var(--branco);cursor:pointer;border-radius:10px;
+  background:linear-gradient(var(--azul2),var(--azul));border:2px solid var(--preto);box-shadow:4px 4px 0 var(--preto);transition:.12s}
+.bt-apoiar:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--preto)}
+.bt-apoiar:disabled{opacity:.6;cursor:wait}
+.privacidade{font-size:12px;opacity:.8;margin:0}
+.resposta{display:none;padding:10px;border-radius:6px;font-size:14px;border:2px solid var(--preto)}
+.resposta.ok{display:block;background:var(--acido)}
+.resposta.erro{display:block;background:#ffd1ea}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-family:Sinal;font-size:12px;padding:3px 9px;border:2px solid var(--preto);border-radius:20px;background:linear-gradient(#fff,var(--cinza));box-shadow:2px 2px 0 var(--azul)}
+.chips .vazio{font-size:13px;opacity:.7}
+.so-oculto{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* ===== dica de rolagem: "tem mais coisa embaixo" ===== */
+.borda-baixo{position:fixed;left:0;right:0;bottom:36px;height:70px;z-index:70;pointer-events:none;
+  background:linear-gradient(#11121800,#111218dd);border-bottom:3px solid var(--acido);transition:opacity .4s}
+#desce{position:fixed;left:50%;bottom:50px;z-index:75;transform:translateX(-50%);display:flex;align-items:center;gap:6px;
+  font-family:Sinal;font-size:14px;padding:9px 16px;min-height:44px;cursor:pointer;color:var(--preto);background:var(--acido);
+  border:2px solid var(--preto);border-radius:30px;box-shadow:3px 3px 0 var(--azul);animation:quica 1.4s ease-in-out infinite;transition:opacity .4s}
+@keyframes quica{50%{transform:translate(-50%,6px)}}
+.sem-dica .borda-baixo,.sem-dica #desce{opacity:0;pointer-events:none}
+
 @media (max-width:1180px){
   .mesa{grid-template-columns:1fr 1fr}
   .centro{grid-column:1/-1;grid-row:1;position:static}
 }
 @media (max-width:720px){
   .mesa{grid-template-columns:1fr;padding:16px 10px 80px}
-  .palco{height:62vh;min-height:400px}
+  /* palco menor no celular: a próxima janela aparece "espiando" embaixo, dá pra ver que tem mais */
+  .jan .corpo.palco{height:50vh;min-height:340px}
+  .apoio{padding:12px 10px 0}
+  .apoio .corpo{grid-template-columns:1fr;gap:14px;padding:11px}
+  .mesa{padding-bottom:140px}
   .adesivo,.fala,.toolbar .some{display:none}
   .jan .tit{touch-action:auto}
 }
-@media (prefers-reduced-motion:reduce){ .letreiro div,.ic:after,.pisca{animation:none} }
+@media (prefers-reduced-motion:reduce){ .letreiro div,.ic:after,.pisca,#desce{animation:none} }
 </style>
 </head>
 <body class="crt">
@@ -192,6 +238,56 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;opa
   <span class="relogio" id="relogio">--:--</span>
 </div>
 <div class="letreiro"><div>★ BEM-VINDO(A) À TRANSMISSÃO PIRATA ★ CYbEr_RiOt — skate + parkour + porrada numa cidade vigiada ★ <b>entre no discord</b> ★ apoie no pix ★ assine o canal ★ o sistema está te vendo... mas a Riot também ★ melhor visto em 1024x768 no Internet Explorer 6 ★</div></div>
+
+<!-- =====================================================================
+     APOIADORES / WISHLIST — fica no topo pra quem quiser já entrar na lista
+     Para atualizar: contador e meta no <script> "APOIADORES" lá embaixo;
+     nicks na lista "NICKS AUTORIZADOS" logo abaixo do formulário.
+     ===================================================================== -->
+<!-- APOIADORES: 0 / META: 170 -->
+<section class="apoio" id="apoiadores" aria-labelledby="apoioTitulo">
+  <div class="jan">
+    <div class="tit">⭐ APOIADORES / WISHLIST <b><i data-min>_</i></b></div>
+    <div class="corpo">
+      <div>
+        <h2 id="apoioTitulo">Quer o Cyber Riot na Steam?</h2>
+        <p>Ainda não tenho página na Steam porque a taxa pra abrir é US$100. Tô juntando apoiadores aqui no blog: quando bater a meta, eu pago a taxa, abro a página e aviso todo mundo da lista pra colocar na wishlist no primeiro dia.</p>
+        <div class="alerta-compra" role="note">
+          <b>⚠ LEIA ANTES:</b> só coloque seu nome e e-mail se você realmente pretende comprar o jogo. Valor estimado de lançamento: aproximadamente <b>R$34,90</b> (pode mudar), por cerca de 10 horas de gameplay nas 16 fases.
+        </div>
+        <div class="meta-txt"><span id="metaTxt">0 de 170 apoiadores</span><span id="metaPct">0%</span></div>
+        <div class="meta-barra" role="progressbar" aria-label="Apoiadores até a meta" aria-valuemin="0" id="metaBarra"><i id="metaFill"></i></div>
+
+        <small style="font-family:Sinal">LISTA DE APOIADORES</small>
+        <!-- NICKS AUTORIZADOS: cole aqui, um por linha (só quem marcou a caixinha!) -->
+        <pre id="nicksAutorizados" hidden>
+        </pre>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <!-- formulário: envia pro Web3Forms sem sair da página -->
+      <form class="form-apoio" id="formApoio" novalidate>
+        <!-- TROQUE pela sua chave do Web3Forms -->
+        <input type="hidden" name="access_key" value="9d286ef7-b3e3-473f-b0de-6f84fb523660">
+        <input type="hidden" name="subject" value="Novo apoiador Cyber Riot">
+        <input type="hidden" name="from_name" value="Blog Cyber Riot">
+        <!-- anti-spam: gente de verdade não vê nem marca isso -->
+        <input type="checkbox" name="botcheck" class="so-oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <label for="apNome">Nome ou nick *
+          <input type="text" id="apNome" name="nome" required maxlength="40" autocomplete="nickname" placeholder="ex: sk8_da_quebrada"></label>
+        <label for="apEmail">E-mail *
+          <input type="email" id="apEmail" name="email" required autocomplete="email" inputmode="email" placeholder="voce@email.com"></label>
+        <label class="caixa" for="apNick">
+          <input type="checkbox" id="apNick" name="autoriza_nick" value="sim">
+          Autorizo mostrar meu nick na lista pública de apoiadores</label>
+        <button class="bt-apoiar" type="submit" id="btApoiar">Quero apoiar</button>
+        <div class="resposta" id="respApoio" role="status" aria-live="polite"></div>
+        <p class="privacidade">Seu e-mail é só pra avisar da wishlist e do lançamento. Sem spam. Seu nick só aparece na lista pública se você marcar a caixinha, e dá pra pedir pra tirar quando quiser.</p>
+      </form>
+    </div>
+  </div>
+</section>
 
 <main class="mesa">
   <!-- ===== esquerda ===== -->
@@ -331,12 +427,72 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;opa
   <div style="text-align:center;padding:0 0 8px"><button class="bt98" data-fecha-aviso>OK</button></div>
 </div>
 
+<!-- dica de rolagem: some sozinha quando a pessoa desce -->
+<div class="borda-baixo" aria-hidden="true"></div>
+<button id="desce" type="button" aria-label="Descer a página">▼ tem mais aqui embaixo</button>
+
 <div class="tarefas">
   <button class="bt98">🪟 Iniciar</button>
   <span>cyber_riot.exe está em execução</span>
   <span class="bandeja">🔊 <span id="relogio2">--:--</span></span>
 </div>
 
+<script>
+// ===================== APOIADORES =====================
+// ATUALIZE AQUI uma vez por dia (e o comentário <!-- APOIADORES --> no HTML, se quiser):
+const APOIADORES_ATUAL = 0;    // quantos apoiadores já entraram
+const META_APOIADORES  = 170;  // meta pra pagar a taxa da Steam
+// ======================================================
+(function(){
+ const g=id=>document.getElementById(id);
+ // barra de progresso
+ const pct=Math.min(100,Math.round(APOIADORES_ATUAL/META_APOIADORES*100));
+ g('metaTxt').textContent=APOIADORES_ATUAL+' de '+META_APOIADORES+' apoiadores';
+ g('metaPct').textContent=pct+'%';
+ g('metaBarra').setAttribute('aria-valuemax',META_APOIADORES);g('metaBarra').setAttribute('aria-valuenow',APOIADORES_ATUAL);
+ setTimeout(()=>g('metaFill').style.width=Math.max(pct,APOIADORES_ATUAL?1:0)+'%',300);
+
+ // nicks: lê a lista do <pre id="nicksAutorizados">, um por linha
+ const nicks=g('nicksAutorizados').textContent.split('\n').map(s=>s.trim()).filter(Boolean);
+ const chips=g('chips');
+ if(!nicks.length)chips.innerHTML='<span class="vazio">Seja um dos primeiros apoiadores.</span>';
+ else nicks.forEach(n=>{const s=document.createElement('span');s.className='chip';s.textContent=n;chips.appendChild(s)});
+
+ // envio pro Web3Forms sem recarregar
+ const f=g('formApoio'),resp=g('respApoio'),bt=g('btApoiar');
+ const msg=(t,tipo)=>{resp.className='resposta '+tipo;resp.textContent=t};
+ f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const nome=g('apNome'),email=g('apEmail');
+  if(!nome.value.trim()){msg('Coloca seu nome ou nick.','erro');nome.focus();return}
+  if(!email.checkValidity()||!email.value){msg('Esse e-mail parece errado. Confere aí?','erro');email.focus();return}
+  const dados=Object.fromEntries(new FormData(f));
+  if(dados.botcheck)return;                     // robô caiu na armadilha
+  dados.autoriza_nick=g('apNick').checked?'sim':'não'; // chega sempre no e-mail
+  if(dados.access_key.includes('SUA_CHAVE')){msg('Formulário ainda não configurado (falta a chave do Web3Forms).','erro');return}
+  bt.disabled=true;bt.textContent='enviando...';
+  try{
+   const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(dados)});
+   const j=await r.json().catch(()=>({}));
+   if(r.ok&&j.success!==false){f.reset();msg('Valeu! Você entrou pra lista. Te aviso quando abrir a wishlist na Steam.','ok')}
+   else throw 0;
+  }catch(_){msg('Ops, não consegui enviar agora. Tenta de novo em um minutinho ou me chama no Discord.','erro')}
+  bt.disabled=false;bt.textContent='Quero apoiar';
+ });
+})();
+
+// ===== dica "tem mais embaixo": some quando a pessoa já rolou ou chegou no fim =====
+(function(){
+ const b=document.getElementById('desce');
+ function confere(){
+  const falta=document.documentElement.scrollHeight-(scrollY+innerHeight);
+  document.body.classList.toggle('sem-dica',scrollY>innerHeight*.6||falta<80);
+ }
+ b.onclick=()=>scrollBy({top:innerHeight*.75,behavior:'smooth'});
+ addEventListener('scroll',confere,{passive:true});addEventListener('resize',confere);
+ setTimeout(confere,100);
+})();
+</script>
 <script src="js/riot3d.js"></script>
 <script>
 const $=id=>document.getElementById(id);
