@@ -198,6 +198,17 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;opa
 .resposta.erro{display:block;background:#ffd1ea}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chip{font-family:Sinal;font-size:12px;padding:3px 9px;border:2px solid var(--preto);border-radius:20px;background:linear-gradient(#fff,var(--cinza));box-shadow:2px 2px 0 var(--azul)}
+.podio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}
+.medalha{text-align:center;padding:8px 4px;border:2px solid var(--preto);border-radius:8px;box-shadow:3px 3px 0 var(--azul);min-width:0}
+.medalha span{display:block;font-size:30px;line-height:1}
+.medalha b{display:block;font-family:Sinal;font-weight:normal;font-size:13px;overflow-wrap:anywhere;margin-top:3px}
+.medalha.m1{background:linear-gradient(#fff3a8,#e8b923)}
+.medalha.m2{background:linear-gradient(#fff,#b9bcc8)}
+.medalha.m3{background:linear-gradient(#f4c9a0,#b86f3a)}
+.medalha.livre{background:#ffffff80;opacity:.6;border-style:dashed}
+.gaveta{border:2px solid var(--preto);border-radius:6px;background:#ffffffa0;padding:0}
+.gaveta summary{font-family:Sinal;font-size:13px;padding:10px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.gaveta .chips{padding:0 10px 10px;max-height:180px;overflow:auto}
 .chips .vazio{font-size:13px;opacity:.7}
 .so-oculto{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 
@@ -244,7 +255,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;opa
      Para atualizar: contador e meta no <script> "APOIADORES" lá embaixo;
      nicks na lista "NICKS AUTORIZADOS" logo abaixo do formulário.
      ===================================================================== -->
-<!-- APOIADORES: 0 / META: 170 -->
+<!-- APOIADORES: 2 / META: 170 -->
 <section class="apoio" id="apoiadores" aria-labelledby="apoioTitulo">
   <div class="jan">
     <div class="tit">⭐ APOIADORES / WISHLIST <b><i data-min>_</i></b></div>
@@ -255,14 +266,18 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;opa
         <div class="alerta-compra" role="note">
           <b>⚠ LEIA ANTES:</b> só coloque seu nome e e-mail se você realmente pretende comprar o jogo. Valor estimado de lançamento: aproximadamente <b>R$34,90</b> (pode mudar), por cerca de 10 horas de gameplay nas 16 fases.
         </div>
-        <div class="meta-txt"><span id="metaTxt">0 de 170 apoiadores</span><span id="metaPct">0%</span></div>
+        <div class="meta-txt"><span id="metaTxt">2 de 170 apoiadores</span><span id="metaPct">1%</span></div>
         <div class="meta-barra" role="progressbar" aria-label="Apoiadores até a meta" aria-valuemin="0" id="metaBarra"><i id="metaFill"></i></div>
 
         <small style="font-family:Sinal">LISTA DE APOIADORES</small>
         <!-- NICKS AUTORIZADOS: cole aqui, um por linha (só quem marcou a caixinha!) -->
+        <!-- Os 3 primeiros da lista ganham medalha (ouro, prata, bronze). Só nick, nunca e-mail. -->
         <pre id="nicksAutorizados" hidden>
+da_Cruz
+Jejeca125
         </pre>
-        <div class="chips" id="chips"></div>
+        <div class="podio" id="podio"></div>
+        <details class="gaveta" id="gaveta"><summary>🗂 abrir lista de apoiadores</summary><div class="chips" id="chips"></div></details>
       </div>
 
       <!-- formulário: envia pro Web3Forms sem sair da página -->
@@ -440,7 +455,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;opa
 <script>
 // ===================== APOIADORES =====================
 // ATUALIZE AQUI uma vez por dia (e o comentário <!-- APOIADORES --> no HTML, se quiser):
-const APOIADORES_ATUAL = 0;    // quantos apoiadores já entraram
+const APOIADORES_ATUAL = 2;    // quantos apoiadores já entraram
 const META_APOIADORES  = 170;  // meta pra pagar a taxa da Steam
 // ======================================================
 (function(){
@@ -454,8 +469,12 @@ const META_APOIADORES  = 170;  // meta pra pagar a taxa da Steam
 
  // nicks: lê a lista do <pre id="nicksAutorizados">, um por linha
  const nicks=g('nicksAutorizados').textContent.split('\n').map(s=>s.trim()).filter(Boolean);
- const chips=g('chips');
- if(!nicks.length)chips.innerHTML='<span class="vazio">Seja um dos primeiros apoiadores.</span>';
+ const chips=g('chips'),podio=g('podio');
+ // pódio: 🥇🥈🥉 pros 3 primeiros (vagas vazias aparecem tracejadas)
+ ['🥇','🥈','🥉'].forEach((m,i)=>{const d=document.createElement('div');d.className='medalha m'+(i+1)+(nicks[i]?'':' livre');
+  const ic=document.createElement('span');ic.textContent=m;const nm=document.createElement('b');nm.textContent=nicks[i]||'vaga aberta';
+  d.append(ic,nm);podio.appendChild(d)});
+ if(!nicks.length){chips.innerHTML='<span class="vazio">Seja um dos primeiros apoiadores.</span>'}
  else nicks.forEach(n=>{const s=document.createElement('span');s.className='chip';s.textContent=n;chips.appendChild(s)});
 
  // envio pro Web3Forms sem recarregar
