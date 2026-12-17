@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYbEr_RiOt :: links.exe</title>
+<style>
+/* fontes do próprio jogo */
+@font-face{font-family:Neon;src:url(fonts/RiotNeon.ttf)}
+@font-face{font-family:Sinal;src:url(fonts/RiotSinal.ttf)}
+@font-face{font-family:Leitor;src:url(fonts/RiotLeitor.ttf)}
+
+/* paleta: azul elétrico + preto acinzentado + branco acinzentado; o resto é só detalhe */
+:root{
+  --azul:#1f4dff; --azul2:#5b82ff; --preto:#111218; --preto2:#1b1d27; --branco:#e8e9ee; --cinza:#c4c6d0;
+  --magenta:#ff2bb1; --roxo:#8a3dff; --acido:#baff1f;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:Leitor, Tahoma, monospace; font-size:15px; color:var(--preto);
+  min-height:100vh; overflow-x:hidden; background:var(--preto);
+  cursor:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"><path d="M1 1 L1 17 L5 13 L8 20 L11 19 L8 12 L14 12 Z" fill="%23baff1f" stroke="%23111218" stroke-width="1.5"/></svg>') 1 1, auto;
+}
+
+/* ===== papel de parede: Downtown | Shopping | Hub ===== */
+.parede{position:fixed;inset:0;z-index:-2;display:flex;background:var(--preto);overflow:hidden}
+.parede i{flex:1;background-size:cover;background-position:center;margin:0 -4vw;transform:skewX(-9deg) scale(1.12);
+  filter:saturate(.85) brightness(.8);transition:flex .6s ease, filter .6s;border-right:2px solid var(--azul)}
+.parede i:nth-child(1){background-image:url(img/fundo_downtown.jpg)}
+.parede i:nth-child(2){background-image:url(img/fundo_shopping.jpg)}
+.parede i:nth-child(3){background-image:url(img/fundo_hub.jpg);filter:saturate(.75) brightness(.6)}
+.parede i.foco{flex:6}
+.parede:after{content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(#1f4dff30,#11121880),
+    radial-gradient(circle at 1px 1px,#e8e9ee22 1px,transparent 1.5px) 0 0/22px 22px}
+/* CRT */
+body.crt:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;
+  background:repeating-linear-gradient(0deg,#0000 0 2px,#00000026 2px 3px);box-shadow:inset 0 0 140px #000a}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;opacity:.09;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="n"><feTurbulence baseFrequency=".9" numOctaves="2"/></filter><rect width="160" height="160" filter="url(%23n)"/></svg>')}
+
+/* ===== topo ===== */
+.toolbar{position:sticky;top:0;z-index:50;display:flex;gap:10px;align-items:center;padding:5px 12px;
+  background:#e8e9eee6;backdrop-filter:blur(8px);border-bottom:2px solid var(--azul);font-family:Sinal;font-size:13px}
+.toolbar span{padding:1px 6px}
+.toolbar .relogio{margin-left:auto}
+.letreiro{background:var(--preto);color:var(--azul2);font-family:Sinal;white-space:nowrap;overflow:hidden;border-bottom:1px solid var(--azul)}
+.letreiro div{display:inline-block;padding:4px 0;animation:corre 40s linear infinite}
+.letreiro b{color:var(--acido);font-weight:normal}
+@keyframes corre{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+
+/* ===== mesa: coluna | Riot | coluna ===== */
+.mesa{max-width:1500px;margin:0 auto;padding:26px 18px 90px;
+  display:grid;grid-template-columns:minmax(270px,330px) minmax(340px,1fr) minmax(270px,330px);gap:24px;align-items:start}
+.centro{position:sticky;top:46px}
+
+/* ===== janela ===== */
+.jan{background:#c4c6d0f0;backdrop-filter:blur(10px);border:2px solid;border-color:#fff #2b2d3a #2b2d3a #fff;border-radius:7px 7px 3px 3px;
+  box-shadow:0 0 0 1px var(--preto), 6px 7px 0 #1f4dff55, 0 14px 30px #000a;margin-bottom:22px;position:relative}
+.jan .tit{display:flex;align-items:center;gap:6px;padding:4px 5px 4px 8px;color:var(--branco);font-family:Sinal;font-size:13px;border-radius:5px 5px 0 0;
+  background:linear-gradient(90deg,var(--azul),var(--azul2));box-shadow:inset 0 1px 0 #ffffff66;cursor:move;user-select:none;touch-action:none}
+.jan.escura .tit{background:linear-gradient(90deg,var(--preto),#343849);border-bottom:2px solid var(--magenta)}
+.jan .tit b{margin-left:auto;display:flex;gap:3px}
+.jan .tit b i{width:17px;height:15px;background:var(--branco);border:1px solid;border-color:#fff #2b2d3a #2b2d3a #fff;border-radius:3px;
+  font-style:normal;color:#000;font-size:10px;line-height:12px;text-align:center;cursor:pointer}
+.jan .corpo{padding:10px;background:var(--branco);border:2px solid;border-color:#2b2d3a #fff #fff #2b2d3a;margin:4px;border-radius:2px}
+.jan .corpo.noite{background:var(--preto2);color:var(--branco)}
+.jan.flutua{position:absolute;z-index:20}
+.jan.min .corpo{display:none}
+
+/* ===== palco da Riot ===== */
+.jan .corpo.palco{padding:0;position:relative;height:min(72vh,720px);min-height:460px;margin:4px;border-radius:2px;overflow:hidden;
+  border:2px solid;border-color:#2b2d3a #fff #fff #2b2d3a;
+  background:radial-gradient(ellipse at 50% 38%,#1f4dff55,#111218cc 70%)}
+.palco:before{content:"";position:absolute;left:-50%;right:-50%;bottom:0;height:42%;
+  background:
+    repeating-linear-gradient(90deg,#5b82ff55 0 1px,transparent 1px 48px),
+    repeating-linear-gradient(0deg,#5b82ff55 0 1px,transparent 1px 34px);
+  transform:perspective(260px) rotateX(58deg);transform-origin:bottom;
+  -webkit-mask:linear-gradient(transparent,#000 70%);mask:linear-gradient(transparent,#000 70%)}
+#cena{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#cena:active{cursor:grabbing}
+.logo{position:absolute;left:0;right:0;top:10px;text-align:center;pointer-events:none;margin:0;
+  font-family:Neon;font-weight:normal;font-size:clamp(38px,4.6vw,68px);line-height:.9;color:var(--branco);letter-spacing:2px;
+  text-shadow:2px 0 var(--magenta),-2px 0 var(--azul),0 4px 0 var(--preto),0 0 26px var(--azul2)}
+.dica{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-family:Sinal;font-size:12px;color:var(--acido);pointer-events:none}
+.canto{position:absolute;font-family:Sinal;font-size:10px;color:var(--azul2);pointer-events:none;line-height:1.5}
+.fala{position:absolute;left:12px;top:34%;max-width:160px;background:var(--branco);border:2px solid var(--preto);border-radius:12px 12px 12px 0;
+  padding:7px 9px;font-size:13px;box-shadow:4px 4px 0 var(--azul);opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}
+.fala.on{opacity:1;transform:none}
+
+/* ===== links ===== */
+.links{display:grid;gap:13px}
+.lk{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--preto);padding:9px 10px;border-radius:12px;
+  background:linear-gradient(#fff,#dfe1e9);border:2px solid var(--preto);box-shadow:4px 4px 0 var(--azul);position:relative;transition:.12s}
+.lk:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--azul)}
+.lk:active{transform:translate(3px,3px);box-shadow:0 0 0}
+.lk b{font-family:Neon;font-weight:normal;font-size:21px;display:block;letter-spacing:1px;line-height:1.05}
+.lk small{font-family:Sinal;font-size:11px;opacity:.75}
+.lk .tag{position:absolute;right:-7px;top:-11px;background:var(--acido);color:var(--preto);font-family:Sinal;font-size:10px;
+  padding:2px 6px;border:2px solid var(--preto);border-radius:20px;transform:rotate(5deg)}
+/* ícone webcore: bala de gel com brilho + contorno cromado */
+.ic{width:54px;height:54px;flex:none;border-radius:16px;display:grid;place-items:center;position:relative;border:2px solid var(--preto);
+  box-shadow:inset 0 -7px 12px #0005, inset 0 0 0 2px #ffffff55, 0 0 0 3px var(--cinza), 0 0 0 4px var(--preto)}
+.ic:before{content:"";position:absolute;left:6px;right:6px;top:3px;height:38%;border-radius:12px 12px 18px 18px;background:linear-gradient(#ffffffd0,#ffffff18)}
+.ic:after{content:"✦";position:absolute;right:-9px;bottom:-11px;font-size:19px;color:var(--branco);text-shadow:0 0 6px var(--magenta),1px 1px 0 var(--preto);animation:cint 1.8s infinite}
+@keyframes cint{50%{transform:scale(.6) rotate(45deg);opacity:.6}}
+.ic svg{width:34px;height:34px;position:relative;fill:#fff;filter:drop-shadow(2px 2px 0 #0008)}
+.ic.dc{background:linear-gradient(#8b95ff,#4752d9)}
+.ic.yt{background:linear-gradient(#ff5468,#c80018)}
+.ic.ig{background:radial-gradient(circle at 25% 110%,#ffd35a 0 10%,#ff5a2b 32%,#e1268f 58%,#7a2fe0 95%)}
+.ic.px{background:linear-gradient(#5be0d2,#1b9387)}
+
+/* ===== galeria ===== */
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.galeria figure{margin:0;background:#fff;padding:4px 4px 19px;border:1px solid var(--cinza);box-shadow:2px 3px 0 #0003;cursor:zoom-in;position:relative;transition:transform .15s}
+.galeria figure:nth-child(odd){transform:rotate(-1.6deg)}
+.galeria figure:nth-child(even){transform:rotate(1.6deg)}
+.galeria figure:hover{transform:scale(1.06);z-index:3}
+.galeria img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.galeria figcaption{position:absolute;bottom:2px;left:6px;font-family:Sinal;font-size:10px}
+.fita{position:absolute;top:-7px;left:30%;width:42px;height:14px;background:#baff1fb0;transform:rotate(-8deg);z-index:2}
+
+/* ===== miudezas ===== */
+.contador{display:flex;gap:2px;justify-content:center;margin:2px 0 6px}
+.contador span{background:#000;color:var(--acido);font-family:Sinal;font-size:19px;padding:2px 5px;border:1px solid #444}
+.curio{min-height:84px;font-size:14px}
+.curio .n{font-family:Sinal;color:var(--roxo);font-size:12px}
+.bt98{font-family:Sinal;font-size:12px;padding:5px 12px;background:var(--cinza);color:var(--preto);border:2px solid;border-color:#fff #2b2d3a #2b2d3a #fff;border-radius:4px;cursor:pointer}
+.bt98:active,.bt98.on{border-color:#2b2d3a #fff #fff #2b2d3a;background:var(--branco)}
+.selos{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.selo{width:88px;height:31px;border:1px solid #000;font-family:Sinal;font-size:9px;display:grid;place-items:center;text-align:center;line-height:1;color:var(--branco);box-shadow:inset 0 0 0 1px #ffffff55}
+.xp{height:16px;border:2px solid;border-color:#2b2d3a #fff #fff #2b2d3a;background:#fff;margin:6px 0}
+.xp i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--azul) 0 9px,#fff0 9px 11px);transition:width .3s}
+.conquistas{list-style:none;padding:0;margin:6px 0 0;font-size:13px}
+.conquistas li{opacity:.4}
+.conquistas li.ok{opacity:1}
+.conquistas li.ok:before{content:"★ ";color:var(--magenta)}
+.conquistas li:not(.ok):before{content:"☆ "}
+.paredes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.oni{display:flex;gap:10px;align-items:center}
+.oni img{width:118px;aspect-ratio:1;object-fit:cover;object-position:30% 30%;border:2px solid var(--magenta)}
+.perigo{width:100%;margin-top:10px;background:var(--acido);font-weight:bold}
+
+.adesivo{position:absolute;z-index:5;filter:drop-shadow(3px 3px 0 #fff) drop-shadow(-1px -1px 0 #fff) drop-shadow(4px 5px 0 #0008);transition:transform .15s}
+.brilho{position:fixed;pointer-events:none;z-index:400;font-size:15px;color:var(--branco);animation:some .9s forwards;text-shadow:0 0 6px var(--magenta)}
+@keyframes some{to{transform:translateY(-30px) scale(.4);opacity:0}}
+.rastro{position:fixed;pointer-events:none;z-index:400;width:6px;height:6px;background:var(--azul2);animation:some .6s forwards}
+.spam{position:fixed;z-index:300;width:230px}
+.pisca{animation:pisca 1s steps(2) infinite}
+@keyframes pisca{50%{opacity:0}}
+
+#visor{position:fixed;inset:0;background:#111218dd;display:none;place-items:center;z-index:200}
+#visor .jan{max-width:min(94vw,1060px);margin:0}
+#visor img{max-width:100%;max-height:76vh;display:block}
+.aviso{position:fixed !important;z-index:310;width:300px;left:calc(50% - 150px);top:38%;display:none}
+.aviso .corpo{display:flex;gap:12px;align-items:center}
+
+/* tela de boot */
+#boot{position:fixed;inset:0;z-index:1000;background:var(--preto);color:var(--branco);display:grid;place-items:center;text-align:center;font-family:Sinal;transition:opacity .5s}
+#boot h2{font-family:Neon;font-weight:normal;font-size:56px;margin:0 0 14px;text-shadow:2px 0 var(--magenta),-2px 0 var(--azul)}
+#boot .xp{width:260px;margin:14px auto;background:var(--preto2)}
+#boot.fim{opacity:0;pointer-events:none}
+
+.tarefas{position:fixed;bottom:0;left:0;right:0;z-index:80;height:36px;display:flex;align-items:center;gap:6px;padding:3px 6px;
+  background:#e8e9eee6;backdrop-filter:blur(8px);border-top:2px solid var(--azul);font-family:Sinal;font-size:12px}
+.tarefas .bandeja{margin-left:auto;padding:3px 10px;border:1px solid;border-color:#2b2d3a #fff #fff #2b2d3a}
+
+@media (max-width:1180px){
+  .mesa{grid-template-columns:1fr 1fr}
+  .centro{grid-column:1/-1;grid-row:1;position:static}
+}
+@media (max-width:720px){
+  .mesa{grid-template-columns:1fr;padding:16px 10px 80px}
+  .palco{height:62vh;min-height:400px}
+  .adesivo,.fala,.toolbar .some{display:none}
+  .jan .tit{touch-action:auto}
+}
+@media (prefers-reduced-motion:reduce){ .letreiro div,.ic:after,.pisca{animation:none} }
+</style>
+</head>
+<body class="crt">
+
+<div id="boot"><div><h2>CYbEr_RiOt</h2>invadindo a transmissão<span class="pisca">_</span><div class="xp"><i id="bootBar"></i></div><small>clique para pular</small></div></div>
+
+<div class="parede" id="parede"><i></i><i></i><i></i></div>
+
+<div class="toolbar">
+  <span>Arquivo</span><span class="some">Editar</span><span class="some">Exibir</span><span class="some">Favoritos</span><span class="some">Ajuda</span>
+  <span class="relogio" id="relogio">--:--</span>
+</div>
+<div class="letreiro"><div>★ BEM-VINDO(A) À TRANSMISSÃO PIRATA ★ CYbEr_RiOt — skate + parkour + porrada numa cidade vigiada ★ <b>entre no discord</b> ★ apoie no pix ★ assine o canal ★ o sistema está te vendo... mas a Riot também ★ melhor visto em 1024x768 no Internet Explorer 6 ★</div></div>
+
+<main class="mesa">
+  <!-- ===== esquerda ===== -->
+  <aside>
+    <div class="jan">
+      <div class="tit">🔗 links_importantes.txt <b><i data-min>_</i><i data-x>×</i></b></div>
+      <div class="corpo">
+        <div class="links">
+          <a class="lk" href="https://discord.gg/zCNTcMbJJG" target="_blank" rel="noopener" data-xp="discord">
+            <span class="ic dc"><svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></span>
+            <span><b>DISCORD</b><small>comunidade · testes · memes</small></span><span class="tag">entra aí!</span></a>
+          <a class="lk" href="https://www.youtube.com/channel/UC0CLT1OfcLJKExGWgRzXKBQ" target="_blank" rel="noopener" data-xp="youtube">
+            <span class="ic yt"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>
+            <span><b>YOUTUBE</b><small>rolfis products · devlogs</small></span></a>
+          <a class="lk" href="https://www.instagram.com/cyberriotgame/" target="_blank" rel="noopener" data-xp="instagram">
+            <span class="ic ig"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 1h10a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6zm0 2.3A3.7 3.7 0 0 0 3.3 7v10A3.7 3.7 0 0 0 7 20.7h10a3.7 3.7 0 0 0 3.7-3.7V7A3.7 3.7 0 0 0 17 3.3zM12 6.4a5.6 5.6 0 1 1 0 11.2 5.6 5.6 0 0 1 0-11.2zm0 2.3a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6zM17.8 4.8a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"/></svg></span>
+            <span><b>INSTAGRAM</b><small>@cyberriotgame</small></span><span class="tag">segue!</span></a>
+          <a class="lk" href="#" data-pix>
+            <span class="ic px"><svg viewBox="0 0 24 24"><path d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg></span>
+            <span><b>PIX</b><small>apoie o jogo · clique p/ copiar</small></span><span class="tag">♥</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="jan">
+      <div class="tit">🏆 conquistas.exe <b><i data-min>_</i><i data-x>×</i></b></div>
+      <div class="corpo">
+        <small style="font-family:Sinal">NÍVEL <span id="nivelEl">1</span> · XP <span id="xpN">0</span>/100</small>
+        <div class="xp"><i id="xpBar"></i></div>
+        <ul class="conquistas" id="conq">
+          <li data-c="giro">Deu uma volta inteira na Riot</li>
+          <li data-c="riot">Fez a Riot falar 3 vezes</li>
+          <li data-c="foto">Fuçou o álbum</li>
+          <li data-c="curio">Leu 5 curiosidades</li>
+          <li data-c="discord">Entrou no Discord</li>
+          <li data-c="youtube">Visitou o canal</li>
+          <li data-c="instagram">Stalkeou o Instagram</li>
+          <li data-c="pix">Apoiador(a) lendário(a)</li>
+          <li data-c="virus">Apertou o que não devia</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="jan escura">
+      <div class="tit">👁 visitantes <b><i data-min>_</i><i data-x>×</i></b></div>
+      <div class="corpo noite" style="text-align:center">
+        <div class="contador" id="contador"></div>
+        <small style="font-family:Sinal">a câmera anotou sua visita ☆</small>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== meio: a Riot ===== -->
+  <section class="centro">
+    <div class="jan">
+      <div class="tit">📀 riot_model.3d <b><i data-min>_</i><i data-x>×</i></b></div>
+      <div class="corpo palco" id="palco">
+        <canvas id="cena"></canvas>
+        <h1 class="logo">CYbEr_RiOt</h1>
+        <span class="canto" style="left:10px;bottom:34px">CAM_03 <span class="pisca" style="color:var(--magenta)">● REC</span><br>ALVO: RIOT</span>
+        <span class="canto" style="right:10px;bottom:34px;text-align:right">ROT <span id="rotN">000</span>°<br>PS1_MODE</span>
+        <div class="fala" id="fala"></div>
+        <div class="dica">◄ arraste pra girar · clique pra ela falar ►</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== direita ===== -->
+  <aside>
+    <div class="jan">
+      <div class="tit">🖼️ C:\RIOT\prints\ <b><i data-min>_</i><i data-x>×</i></b></div>
+      <div class="corpo">
+        <div class="galeria">
+          <figure><span class="fita"></span><img src="img/oni.jpg" alt="Luta contra o Oni"><figcaption>oni.jpg</figcaption></figure>
+          <figure><span class="fita"></span><img src="img/avenida.jpg" alt="Riot de skate na avenida"><figcaption>avenida.jpg</figcaption></figure>
+          <figure><span class="fita"></span><img src="img/shopping.jpg" alt="Shopping"><figcaption>shopping.jpg</figcaption></figure>
+          <figure><span class="fita"></span><img src="img/hub.jpg" alt="Hub holográfico"><figcaption>hub.jpg</figcaption></figure>
+          <figure><span class="fita"></span><img src="img/downtown.jpg" alt="Downtown"><figcaption>downtown.jpg</figcaption></figure>
+          <figure><span class="fita"></span><img src="img/descida.jpg" alt="Descida de skate"><figcaption>descida.jpg</figcaption></figure>
+          <figure><span class="fita"></span><img src="img/menu.jpg" alt="Menu do jogo"><figcaption>menu.jpg</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="jan">
+      <div class="tit">💡 curiosidades.txt <b><i data-min>_</i><i data-x>×</i></b></div>
+      <div class="corpo">
+        <div class="curio"><span class="n" id="curioN"></span><br><span id="curio"></span></div>
+        <button class="bt98" id="proxCurio">próxima &gt;&gt;</button>
+      </div>
+    </div>
+
+    <div class="jan escura">
+      <div class="tit">👹 arquivo: ONI <b><i data-min>_</i><i data-x>×</i></b></div>
+      <div class="corpo noite oni">
+        <img src="img/oni.jpg" alt="">
+        <div><b style="font-family:Neon;font-weight:normal;font-size:24px;color:var(--magenta)">ONI</b><br>
+        <small>Três fases, perseguição pelos prédios e um final que exige reflexo.</small><br>
+        <small style="font-family:Sinal;color:var(--acido)">ameaça: ██████████</small></div>
+      </div>
+    </div>
+
+    <div class="jan">
+      <div class="tit">🖥️ propriedades de vídeo <b><i data-min>_</i><i data-x>×</i></b></div>
+      <div class="corpo">
+        <small style="font-family:Sinal">papel de parede</small>
+        <div class="paredes" style="margin:6px 0 10px">
+          <button class="bt98 on" data-fundo="-1">tudo</button>
+          <button class="bt98" data-fundo="0">downtown</button>
+          <button class="bt98" data-fundo="1">shopping</button>
+          <button class="bt98" data-fundo="2">hub</button>
+        </div>
+        <button class="bt98 on" id="btCrt">monitor de tubo</button>
+        <button class="bt98 perigo" id="btVirus">⚠ NÃO APERTE</button>
+      </div>
+    </div>
+
+    <div class="jan">
+      <div class="tit">🔖 selos <b><i data-x>×</i></b></div>
+      <div class="corpo selos">
+        <span class="selo" style="background:var(--azul)">FEITO NO<br>GODOT</span>
+        <span class="selo" style="background:var(--preto)">SK8<br>FOREVER</span>
+        <span class="selo" style="background:var(--preto);color:var(--acido)">NO AI<br>OVERLORDS</span>
+        <span class="selo" style="background:var(--roxo)">PS1 VIBES<br>ONLY</span>
+        <span class="selo" style="background:var(--magenta)">INDIE<br>BRASILEIRO</span>
+        <span class="selo" style="background:var(--branco);color:#000">BEST VIEWED<br>800x600</span>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div id="visor"><div class="jan"><div class="tit" id="visorTit">print.jpg <b><i id="fechaVisor">×</i></b></div><div class="corpo"><img id="visorImg" alt=""></div></div></div>
+
+<div class="jan aviso" id="aviso">
+  <div class="tit" id="avisoTit">Sistema <b><i data-fecha-aviso>×</i></b></div>
+  <div class="corpo"><span style="font-size:32px" id="avisoIc">⚠️</span><span id="avisoTxt"></span></div>
+  <div style="text-align:center;padding:0 0 8px"><button class="bt98" data-fecha-aviso>OK</button></div>
+</div>
+
+<div class="tarefas">
+  <button class="bt98">🪟 Iniciar</button>
+  <span>cyber_riot.exe está em execução</span>
+  <span class="bandeja">🔊 <span id="relogio2">--:--</span></span>
+</div>
+
+<script src="js/riot3d.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+
+// ===== boot =====
+requestAnimationFrame(()=>{$('bootBar').style.transition='width 1.5s steps(14)';$('bootBar').style.width='100%'});
+const fimBoot=()=>{$('boot').classList.add('fim');setTimeout(()=>$('boot').remove(),600)};
+$('boot').onclick=fimBoot;setTimeout(()=>$('boot')&&fimBoot(),1900);
+
+// ===== relógio =====
+function hora(){const t=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});$('relogio').textContent=t;$('relogio2').textContent=t}
+hora();setInterval(hora,10000);
+
+// armazenamento que não quebra se o navegador bloquear
+const mem={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
+
+// ===== contador (conta só neste navegador) =====
+let v=+(mem.get('riotVisitas')||1337)+1;mem.set('riotVisitas',v);
+$('contador').innerHTML=String(v).padStart(7,'0').split('').map(n=>`<span>${n}</span>`).join('');
+
+// ===== curiosidades =====
+const curios=[
+ "Essa Riot aí no meio é o modelo do jogo de verdade, com a animação de parada com o skate.",
+ "As fontes deste site são as mesmas do jogo: Riot Neon, Riot Sinal e Riot Leitor.",
+ "As fotos do álbum e o papel de parede são prints tirados dentro do jogo.",
+ "O chefe Oni passou por várias versões até chegar na perseguição pelos prédios.",
+ "Tem um prédio que desaba de verdade no Downtown — e você volta por fora dele.",
+ "O 'erro' da alavanca que deixava prédios ligados virou parte do jogo.",
+ "O filtro escuro do Downtown é proposital.",
+ "A Riot rola no chão quando cai de muito alto.",
+ "O skate também é arma."
+];
+let ci=0,lidas=new Set();
+function mostraCurio(){$('curio').textContent=curios[ci];$('curioN').textContent='#'+String(ci+1).padStart(2,'0');lidas.add(ci);if(lidas.size>=5)ganha('curio',15)}
+
+// ===== XP e conquistas =====
+let xp=+(mem.get('riotXp2')||0),feitas=new Set();
+try{feitas=new Set(JSON.parse(mem.get('riotConq2')||'[]'))}catch(_){}
+function pintaXp(){$('nivelEl').textContent=1+Math.floor(xp/100);$('xpN').textContent=xp%100;$('xpBar').style.width=(xp%100)+'%';
+ document.querySelectorAll('#conq li').forEach(li=>li.classList.toggle('ok',feitas.has(li.dataset.c)))}
+function ganha(c,pts){if(feitas.has(c))return;feitas.add(c);xp+=pts;mem.set('riotXp2',xp);mem.set('riotConq2',JSON.stringify([...feitas]));pintaXp();
+ const li=document.querySelector(`#conq li[data-c="${c}"]`);avisar('🏆','Conquista!',`<b>${li.textContent}</b><br>+${pts} XP`)}
+pintaXp();mostraCurio();
+$('proxCurio').onclick=()=>{ci=(ci+1)%curios.length;mostraCurio()};
+document.querySelectorAll('[data-xp]').forEach(el=>el.addEventListener('click',()=>ganha(el.dataset.xp,20)));
+
+// ===== Pix =====
+const CHAVE='+5519992844331';
+function copia(t){
+ if(navigator.clipboard&&isSecureContext)return navigator.clipboard.writeText(t).then(()=>true,()=>copiaVelha(t));
+ return Promise.resolve(copiaVelha(t))}
+function copiaVelha(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();
+ let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}
+document.querySelector('[data-pix]').onclick=async e=>{e.preventDefault();
+ const ok=await copia(CHAVE);
+ avisar('💸','PIX',(ok?'Chave Pix copiada!':'Copie a chave:')+'<br><b style="user-select:all">+55 19 99284-4331</b><br><small>cole no app do seu banco ♡</small>');
+ ganha('pix',40)};
+
+// ===== avisos =====
+let fila=[],aberto=false;
+function avisar(ic,tit,txt){fila.push([ic,tit,txt]);if(!aberto)proximo()}
+function proximo(){const a=fila.shift(),el=$('aviso');if(!a){aberto=false;el.style.display='none';return}aberto=true;
+ $('avisoIc').textContent=a[0];$('avisoTit').firstChild.textContent=a[1]+' ';$('avisoTxt').innerHTML=a[2];el.style.display='block'}
+document.querySelectorAll('[data-fecha-aviso]').forEach(b=>b.onclick=proximo);
+
+// ===== álbum =====
+document.querySelectorAll('.galeria figure').forEach(f=>f.onclick=()=>{$('visorImg').src=f.querySelector('img').src;
+ $('visorTit').firstChild.textContent=f.querySelector('figcaption').textContent+' ';$('visor').style.display='grid';ganha('foto',10)});
+$('fechaVisor').onclick=()=>$('visor').style.display='none';
+$('visor').onclick=e=>{if(e.target===$('visor'))$('visor').style.display='none'};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('visor').style.display='none'});
+
+// ===== papel de parede + tubo =====
+document.querySelectorAll('[data-fundo]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-fundo]').forEach(x=>x.classList.toggle('on',x===b));
+ [...$('parede').children].forEach((p,i)=>p.classList.toggle('foco',i===+b.dataset.fundo))});
+$('btCrt').onclick=e=>e.target.classList.toggle('on',document.body.classList.toggle('crt'));
+$('btVirus').onclick=()=>{
+ const msgs=['você ganhou 1.000.000 de skates','baixando mais RAM...','o Oni curtiu sua foto','tem uma câmera atrás de você','a Riot viu isso','formatando C:\\ (brincadeira)','1 solteiro punk na sua região'];
+ msgs.forEach((m,i)=>setTimeout(()=>{const d=document.createElement('div');d.className='jan spam escura';
+  d.style.left=Math.random()*Math.max(10,innerWidth-250)+'px';d.style.top=60+Math.random()*Math.max(10,innerHeight-240)+'px';
+  d.innerHTML='<div class="tit">alerta.exe <b><i>×</i></b></div><div class="corpo noite">'+m+'</div>';
+  d.querySelector('i').onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),6500)},i*220));
+ setTimeout(()=>ganha('virus',15),1900)};
+
+// ===== janelas: minimizar, fechar, arrastar =====
+document.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>b.closest('.jan').classList.toggle('min'));
+document.querySelectorAll('.jan [data-x]').forEach(b=>b.onclick=()=>{const j=b.closest('.jan');j.style.visibility='hidden';
+ setTimeout(()=>j.style.visibility='',4000)}); // volta sozinha
+let arr=null,ox,oy,z=30;
+document.querySelectorAll('.jan .tit').forEach(t=>t.addEventListener('pointerdown',e=>{
+ if(e.target.tagName==='I'||innerWidth<720||t.closest('#visor'))return;
+ arr=t.closest('.jan');
+ if(!arr.classList.contains('aviso')&&!arr.closest('.centro'))arr.style.position='relative';
+ if(arr.closest('.centro')){arr.parentElement.style.zIndex=++z}else arr.style.zIndex=++z;
+ if(arr.closest('.centro'))arr.style.position='relative';
+ ox=e.clientX-(parseFloat(arr.style.left)||(arr.classList.contains('aviso')?arr.offsetLeft:0));
+ oy=e.clientY-(parseFloat(arr.style.top)||(arr.classList.contains('aviso')?arr.offsetTop:0));
+ t.setPointerCapture(e.pointerId)}));
+addEventListener('pointermove',e=>{if(!arr)return;arr.style.left=(e.clientX-ox)+'px';arr.style.top=(e.clientY-oy)+'px'});
+addEventListener('pointerup',()=>arr=null);
+
+// ===== faíscas e rastro do cursor =====
+function faisca(e){for(let i=0;i<5;i++){const s=document.createElement('span');s.className='brilho';s.textContent='✦✧♡★'[i%4];
+ s.style.left=(e.clientX+Math.random()*40-20)+'px';s.style.top=(e.clientY+Math.random()*30-15)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),900)}}
+let ultimo=0;
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.timeStamp-ultimo<45)return;ultimo=e.timeStamp;
+ const s=document.createElement('i');s.className='rastro';s.style.left=e.clientX+12+'px';s.style.top=e.clientY+16+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),600)});
+
+// ===== a Riot em 3D (WebGL puro, sem biblioteca) =====
+const falas=['o que tá olhando?','entra no discord.','cuidado com as câmeras.','meu skate. não toca.','já seguiu o instagram?','eles estão transmitindo isso.','gira mais devagar.'];
+let nFala=0,tFala;
+function fala(){const f=$('fala');f.textContent=falas[nFala%falas.length];f.classList.add('on');
+ clearTimeout(tFala);tFala=setTimeout(()=>f.classList.remove('on'),2400);if(++nFala>=3)ganha('riot',10)}
+
+(function(){
+ const cv=$('cena'),gl=cv.getContext('webgl2',{alpha:true,antialias:true}),D=window.RIOT3D;
+ if(!gl||!D){$('palco').insertAdjacentHTML('beforeend','<img class="adesivo" src="img/riot_sticker.png" alt="Riot" style="width:60%;left:20%;top:25%">');return}
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+ const pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,`#version 300 es
+  in vec3 a; in vec3 b; in vec2 uv; in vec3 vc; out vec3 vC; uniform float k,ang,tilt,asp; uniform vec3 ctr; uniform float esc;
+  out vec2 vUv; out vec3 vP;
+  void main(){ vec3 p=(mix(a,b,k)/8000.0-ctr);
+   float c=cos(ang),s=sin(ang); p=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);
+   float ct=cos(tilt),st=sin(tilt); p=vec3(p.x,ct*p.y-st*p.z,st*p.y+ct*p.z);
+   vP=p; vUv=uv; vC=vc; float w=(3.6-p.z)/3.6;
+   gl_Position=vec4(p.x*esc/asp,p.y*esc-0.09*w,-p.z*0.3,w); }`));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`#version 300 es
+  precision highp float; in vec2 vUv; in vec3 vP; in vec3 vC; uniform sampler2D tx; uniform vec3 cor; uniform float temTx; out vec4 o;
+  void main(){ vec4 t=temTx>.5?texture(tx,vUv):vec4(cor,1); t.rgb*=vC; if(t.a<.35)discard;
+   vec3 n=normalize(cross(dFdx(vP),dFdy(vP)));
+   float l=.72+.38*max(dot(n,normalize(vec3(.4,.6,.8))),0.);
+   float borda=pow(1.-abs(n.z),2.5);
+   o=vec4(t.rgb*l+vec3(.12,.3,1.)*borda*.45,1); }`));
+ gl.linkProgram(pr);gl.useProgram(pr);
+ const U=n=>gl.getUniformLocation(pr,n),A=n=>gl.getAttribLocation(pr,n);
+ const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
+ const buf=d=>{const x=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,x);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return x};
+ const partes=D.mats.map(m=>{
+  const p={cor:m.c,uv:buf(new Float32Array(bytes(m.uv))),vc:buf(new Uint8Array(bytes(m.vc))),f:m.f.map(x=>buf(new Int16Array(bytes(x)))),tx:null,pronto:false};
+  p.n=new Float32Array(bytes(m.uv)).length/2;
+  if(m.t){const im=new Image();im.onload=()=>{p.tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,p.tx);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);};im.src=m.t}
+  return p});
+ const ctr=D.lo.map((x,i)=>(x+D.hi[i])/2),alt=D.hi[1]-D.lo[1];
+ gl.uniform3fv(U('ctr'),ctr);gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
+ ['a','b','uv','vc'].forEach(n=>gl.enableVertexAttribArray(A(n)));
+ let ang=.35,tilt=.08,vel=.004,pega=false,px,py,andou=0,girado=0;
+ cv.addEventListener('pointerdown',e=>{pega=true;px=e.clientX;py=e.clientY;andou=0;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(!pega)return;const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;
+  andou+=Math.abs(dx)+Math.abs(dy);ang+=dx*.011;girado+=Math.abs(dx*.011);vel=dx*.004;
+  tilt=Math.max(-.35,Math.min(.6,tilt+dy*.004));if(girado>6.28)ganha('giro',25)});
+ cv.addEventListener('pointerup',e=>{pega=false;if(andou<6){fala();faisca(e)}});
+ cv.addEventListener('pointercancel',()=>pega=false);
+ const N=D.mats[0].f.length;
+ (function quadro(ms){
+  requestAnimationFrame(quadro);
+  const r=Math.min(devicePixelRatio||1,2),w=cv.clientWidth*r|0,h=cv.clientHeight*r|0;
+  if(!w||!h)return; if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  if(!pega){ang+=vel;vel+=(.004-vel)*.03}
+  $('rotN').textContent=String(Math.round((ang*57.3%360+360)%360)).padStart(3,'0');
+  gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const t=(ms/1000/D.dur%1)*N,i=t|0,j=(i+1)%N,asp=w/h;
+  gl.uniform1f(U('k'),t-i);gl.uniform1f(U('ang'),ang);gl.uniform1f(U('tilt'),tilt);gl.uniform1f(U('asp'),asp);
+  gl.uniform1f(U('esc'),Math.min(1.38/alt,1.9*asp/alt));
+  for(const p of partes){
+   gl.bindBuffer(gl.ARRAY_BUFFER,p.f[i]);gl.vertexAttribPointer(A('a'),3,gl.SHORT,false,0,0);
+   gl.bindBuffer(gl.ARRAY_BUFFER,p.f[j]);gl.vertexAttribPointer(A('b'),3,gl.SHORT,false,0,0);
+   gl.bindBuffer(gl.ARRAY_BUFFER,p.uv);gl.vertexAttribPointer(A('uv'),2,gl.FLOAT,false,0,0);
+   gl.bindBuffer(gl.ARRAY_BUFFER,p.vc);gl.vertexAttribPointer(A('vc'),3,gl.UNSIGNED_BYTE,true,0,0);
+   gl.uniform1f(U('temTx'),p.tx?1:0);if(p.tx)gl.bindTexture(gl.TEXTURE_2D,p.tx);
+   gl.uniform3fv(U('cor'),p.cor);gl.drawArrays(gl.TRIANGLES,0,p.n);
+  }
+ })(0);
+})();
+</script>
+</body>
+</html>
