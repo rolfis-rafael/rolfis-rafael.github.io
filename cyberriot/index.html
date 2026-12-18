@@ -255,7 +255,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;opa
      Para atualizar: contador e meta no <script> "APOIADORES" lá embaixo;
      nicks na lista "NICKS AUTORIZADOS" logo abaixo do formulário.
      ===================================================================== -->
-<!-- APOIADORES: 2 / META: 170 -->
+<!-- APOIADORES: 3 / META: 170 (o atual só serve de anotação sua, não aparece na página) -->
 <section class="apoio" id="apoiadores" aria-labelledby="apoioTitulo">
   <div class="jan">
     <div class="tit">⭐ APOIADORES / WISHLIST <b><i data-min>_</i></b></div>
@@ -266,18 +266,18 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;opa
         <div class="alerta-compra" role="note">
           <b>⚠ LEIA ANTES:</b> só coloque seu nome e e-mail se você realmente pretende comprar o jogo. Valor estimado de lançamento: aproximadamente <b>R$34,90</b> (pode mudar), por cerca de 10 horas de gameplay nas 16 fases.
         </div>
-        <div class="meta-txt"><span id="metaTxt">2 de 170 apoiadores</span><span id="metaPct">1%</span></div>
-        <div class="meta-barra" role="progressbar" aria-label="Apoiadores até a meta" aria-valuemin="0" id="metaBarra"><i id="metaFill"></i></div>
+        <div class="meta-txt"><span id="metaTxt">Meta: 170 apoiadores</span></div>
 
-        <small style="font-family:Sinal">LISTA DE APOIADORES</small>
+        <small style="font-family:Sinal">PRIMEIROS APOIADORES</small>
         <!-- NICKS AUTORIZADOS: cole aqui, um por linha (só quem marcou a caixinha!) -->
         <!-- Os 3 primeiros da lista ganham medalha (ouro, prata, bronze). Só nick, nunca e-mail. -->
         <pre id="nicksAutorizados" hidden>
 da_Cruz
 Jejeca125
+Leo King
         </pre>
         <div class="podio" id="podio"></div>
-        <details class="gaveta" id="gaveta"><summary>🗂 abrir lista de apoiadores</summary><div class="chips" id="chips"></div></details>
+        <details class="gaveta" id="gaveta"><summary>🗂 “nomes que autorizaram aparecer aqui”</summary><div class="chips" id="chips"></div></details>
       </div>
 
       <!-- formulário: envia pro Web3Forms sem sair da página -->
@@ -455,17 +455,13 @@ Jejeca125
 <script>
 // ===================== APOIADORES =====================
 // ATUALIZE AQUI uma vez por dia (e o comentário <!-- APOIADORES --> no HTML, se quiser):
-const APOIADORES_ATUAL = 2;    // quantos apoiadores já entraram
-const META_APOIADORES  = 170;  // meta pra pagar a taxa da Steam
+const APOIADORES_ATUAL = 3;    // só anotação sua: NÃO aparece na página
+const META_APOIADORES  = 170;  // meta que aparece na página
 // ======================================================
 (function(){
  const g=id=>document.getElementById(id);
- // barra de progresso
- const pct=Math.min(100,Math.round(APOIADORES_ATUAL/META_APOIADORES*100));
- g('metaTxt').textContent=APOIADORES_ATUAL+' de '+META_APOIADORES+' apoiadores';
- g('metaPct').textContent=pct+'%';
- g('metaBarra').setAttribute('aria-valuemax',META_APOIADORES);g('metaBarra').setAttribute('aria-valuenow',APOIADORES_ATUAL);
- setTimeout(()=>g('metaFill').style.width=Math.max(pct,APOIADORES_ATUAL?1:0)+'%',300);
+ // a meta aparece no texto "Meta: ... apoiadores"; o número atual NÃO é mostrado de propósito
+ g('metaTxt').textContent='Meta: '+META_APOIADORES+' apoiadores';
 
  // nicks: lê a lista do <pre id="nicksAutorizados">, um por linha
  const nicks=g('nicksAutorizados').textContent.split('\n').map(s=>s.trim()).filter(Boolean);
