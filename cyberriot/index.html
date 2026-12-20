@@ -188,14 +188,13 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;opa
 .form-apoio .caixa{display:flex;gap:10px;align-items:flex-start;font-family:Leitor;font-size:14px;cursor:pointer;line-height:1.3}
 .form-apoio .caixa input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--azul)}
 .form-apoio :focus-visible,.bt-apoiar:focus-visible,#desce:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
-.bt-apoiar{font-family:Neon;font-size:24px;letter-spacing:1px;min-height:52px;color:var(--branco);cursor:pointer;border-radius:10px;
+.bt-apoiar{font-family:Neon;font-size:28px;letter-spacing:1px;min-height:78px;color:var(--branco);cursor:pointer;border-radius:10px;
   background:linear-gradient(var(--azul2),var(--azul));border:2px solid var(--preto);box-shadow:4px 4px 0 var(--preto);transition:.12s}
 .bt-apoiar:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--preto)}
 .bt-apoiar:disabled{opacity:.6;cursor:wait}
-.bt-discord{display:flex;align-items:center;justify-content:center;text-align:center;font-family:Neon;font-size:clamp(22px,2.6vw,30px);letter-spacing:1px;min-height:58px;margin:0 0 12px;
-  color:var(--preto);text-decoration:none;border-radius:10px;background:var(--acido);border:2px solid var(--preto);box-shadow:4px 4px 0 var(--preto);transition:.12s}
-.bt-discord:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--preto)}
-.bt-discord:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
+.lk-discord{justify-self:center;font-family:Sinal;font-size:12px;color:var(--preto);opacity:.85;padding:10px 6px;min-height:44px;display:inline-flex;align-items:center}
+.lk-discord:hover{opacity:1}
+.lk-discord:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
 .privacidade{font-size:12px;opacity:.8;margin:0}
 .resposta{display:none;padding:10px;border-radius:6px;font-size:14px;border:2px solid var(--preto)}
 .resposta.ok{display:block;background:var(--acido)}
@@ -225,6 +224,12 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;opa
 @keyframes quica{50%{transform:translate(-50%,6px)}}
 .sem-dica .borda-baixo,.sem-dica #desce{opacity:0;pointer-events:none}
 
+@media (min-width:721px){
+  .apoio .corpo{row-gap:0}
+  .apoio-txt,.apoio-lista{grid-column:1}
+  .apoio-lista{margin-top:8px}
+  .form-apoio{grid-column:2;grid-row:1/3}
+}
 @media (max-width:1180px){
   .mesa{grid-template-columns:1fr 1fr}
   .centro{grid-column:1/-1;grid-row:1;position:static}
@@ -235,6 +240,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;opa
   .jan .corpo.palco{height:50vh;min-height:340px}
   .apoio{padding:12px 10px 0}
   .apoio .corpo{grid-template-columns:1fr;gap:14px;padding:11px}
+  .apoio-lista{order:2}
   .mesa{padding-bottom:140px}
   .adesivo,.fala,.toolbar .some{display:none}
   .jan .tit{touch-action:auto}
@@ -264,14 +270,15 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;opa
   <div class="jan">
     <div class="tit">⭐ APOIADORES / WISHLIST <b><i data-min>_</i></b></div>
     <div class="corpo">
-      <div>
+      <div class="apoio-txt">
         <h2 id="apoioTitulo">Quer o Cyber Riot na Steam?</h2>
         <p>Ainda não tenho página na Steam porque a taxa pra abrir é US$100. Tô juntando apoiadores aqui no blog: quando bater a meta, eu pago a taxa, abro a página e aviso todo mundo da lista pra colocar na wishlist no primeiro dia.</p>
-        <a class="bt-discord" href="https://discord.gg/zCNTcMbJJG" target="_blank" rel="noopener" data-xp="discord">ENTRAR NO DISCORD</a>
         <div class="alerta-compra" role="note">
           <b>FIQUE LIGADO:</b> acompanhe o <a href="https://www.instagram.com/cyberriotgame/" target="_blank" rel="noopener" style="color:var(--acido)">Instagram</a> e o <a href="https://discord.gg/zCNTcMbJJG" target="_blank" rel="noopener" style="color:var(--acido)">Discord</a>, é lá que eu aviso quando a wishlist abrir na Steam. Valor de lançamento: aproximadamente <b>R$34,90</b>, por cerca de 10 horas de gameplay.
         </div>
         <div class="meta-txt"><span id="metaTxt">Meta: 170 apoiadores</span></div>
+      </div>
+      <div class="apoio-lista">
 
         <small style="font-family:Sinal">PRIMEIROS APOIADORES</small>
         <!-- NICKS AUTORIZADOS: cole aqui, um por linha (só quem marcou a caixinha!) -->
@@ -297,12 +304,15 @@ Huw
 
         <label for="apNome">Nome ou nick *
           <input type="text" id="apNome" name="nome" required maxlength="40" autocomplete="nickname" placeholder="ex: sk8_da_quebrada"></label>
+        <label for="apEmail">E-mail pra eu te avisar *
+          <input type="email" id="apEmail" name="email" required autocomplete="email" inputmode="email" placeholder="seu@email.com"></label>
         <label class="caixa" for="apNick">
           <input type="checkbox" id="apNick" name="autoriza_nick" value="sim">
           Autorizo mostrar meu nick na lista pública de apoiadores</label>
         <button class="bt-apoiar" type="submit" id="btApoiar">Quero apoiar</button>
         <div class="resposta" id="respApoio" role="status" aria-live="polite"></div>
-        <p class="privacidade">Não peço e-mail nem nenhum outro dado. Seu nick só aparece na lista pública se você marcar a caixinha, e dá pra pedir pra tirar quando quiser.</p>
+        <p class="privacidade">Seu e-mail só serve pra eu te avisar quando a wishlist abrir na Steam. Nada de spam. Seu nick só aparece na lista pública se você marcar a caixinha, e dá pra pedir pra tirar quando quiser.</p>
+        <a class="lk-discord" href="https://discord.gg/zCNTcMbJJG" target="_blank" rel="noopener" data-xp="discord">Prefere acompanhar? Entra no Discord</a>
       </form>
     </div>
   </div>
@@ -482,8 +492,9 @@ const META_APOIADORES  = 170;  // meta que aparece na página
  const msg=(t,tipo)=>{resp.className='resposta '+tipo;resp.textContent=t};
  f.addEventListener('submit',async e=>{
   e.preventDefault();
-  const nome=g('apNome');
+  const nome=g('apNome'),email=g('apEmail');
   if(!nome.value.trim()){msg('Coloca seu nome ou nick.','erro');nome.focus();return}
+  if(!email.checkValidity()||!email.value){msg('Esse e-mail parece errado. Confere aí?','erro');email.focus();return}
   const dados=Object.fromEntries(new FormData(f));
   if(dados.botcheck)return;                     // robô caiu na armadilha
   dados.autoriza_nick=g('apNick').checked?'sim':'não'; // chega sempre no e-mail
@@ -492,7 +503,7 @@ const META_APOIADORES  = 170;  // meta que aparece na página
   try{
    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(dados)});
    const j=await r.json().catch(()=>({}));
-   if(r.ok&&j.success!==false){f.reset();msg('Valeu! Você entrou pra lista. Acompanha o Instagram e o Discord que eu aviso quando abrir a wishlist na Steam.','ok')}
+   if(r.ok&&j.success!==false){f.reset();msg('Valeu! Você entrou pra lista. Te aviso quando abrir a wishlist na Steam.','ok')}
    else throw 0;
   }catch(_){msg('Ops, não consegui enviar agora. Tenta de novo em um minutinho ou me chama no Discord.','erro')}
   bt.disabled=false;bt.textContent='Quero apoiar';
