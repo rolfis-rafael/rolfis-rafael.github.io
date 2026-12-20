@@ -264,7 +264,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;opa
         <h2 id="apoioTitulo">Quer o Cyber Riot na Steam?</h2>
         <p>Ainda não tenho página na Steam porque a taxa pra abrir é US$100. Tô juntando apoiadores aqui no blog: quando bater a meta, eu pago a taxa, abro a página e aviso todo mundo da lista pra colocar na wishlist no primeiro dia.</p>
         <div class="alerta-compra" role="note">
-          <b>⚠ LEIA ANTES:</b> coloque seu nome e e-mail pra eu te avisar quando a wishlist abrir na Steam. Valor estimado de lançamento: aproximadamente <b>R$34,90</b> (pode mudar), por cerca de 10 horas de gameplay.
+          <b>FIQUE LIGADO:</b> acompanhe o <a href="https://www.instagram.com/cyberriotgame/" target="_blank" rel="noopener" style="color:var(--acido)">Instagram</a> e o <a href="https://discord.gg/zCNTcMbJJG" target="_blank" rel="noopener" style="color:var(--acido)">Discord</a>, é lá que eu aviso quando a wishlist abrir na Steam. Valor estimado de lançamento: aproximadamente <b>R$34,90</b> (pode mudar), por cerca de 10 horas de gameplay.
         </div>
         <div class="meta-txt"><span id="metaTxt">Meta: 170 apoiadores</span></div>
 
@@ -292,14 +292,12 @@ Huw
 
         <label for="apNome">Nome ou nick *
           <input type="text" id="apNome" name="nome" required maxlength="40" autocomplete="nickname" placeholder="ex: sk8_da_quebrada"></label>
-        <label for="apEmail">E-mail *
-          <input type="email" id="apEmail" name="email" required autocomplete="email" inputmode="email" placeholder="voce@email.com"></label>
         <label class="caixa" for="apNick">
           <input type="checkbox" id="apNick" name="autoriza_nick" value="sim">
           Autorizo mostrar meu nick na lista pública de apoiadores</label>
         <button class="bt-apoiar" type="submit" id="btApoiar">Quero apoiar</button>
         <div class="resposta" id="respApoio" role="status" aria-live="polite"></div>
-        <p class="privacidade">Seu e-mail é só pra avisar da wishlist e do lançamento. Sem spam. Seu nick só aparece na lista pública se você marcar a caixinha, e dá pra pedir pra tirar quando quiser.</p>
+        <p class="privacidade">Não peço e-mail nem nenhum outro dado. Seu nick só aparece na lista pública se você marcar a caixinha, e dá pra pedir pra tirar quando quiser.</p>
       </form>
     </div>
   </div>
@@ -479,9 +477,8 @@ const META_APOIADORES  = 170;  // meta que aparece na página
  const msg=(t,tipo)=>{resp.className='resposta '+tipo;resp.textContent=t};
  f.addEventListener('submit',async e=>{
   e.preventDefault();
-  const nome=g('apNome'),email=g('apEmail');
+  const nome=g('apNome');
   if(!nome.value.trim()){msg('Coloca seu nome ou nick.','erro');nome.focus();return}
-  if(!email.checkValidity()||!email.value){msg('Esse e-mail parece errado. Confere aí?','erro');email.focus();return}
   const dados=Object.fromEntries(new FormData(f));
   if(dados.botcheck)return;                     // robô caiu na armadilha
   dados.autoriza_nick=g('apNick').checked?'sim':'não'; // chega sempre no e-mail
@@ -490,7 +487,7 @@ const META_APOIADORES  = 170;  // meta que aparece na página
   try{
    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(dados)});
    const j=await r.json().catch(()=>({}));
-   if(r.ok&&j.success!==false){f.reset();msg('Valeu! Você entrou pra lista. Te aviso quando abrir a wishlist na Steam.','ok')}
+   if(r.ok&&j.success!==false){f.reset();msg('Valeu! Você entrou pra lista. Acompanha o Instagram e o Discord que eu aviso quando abrir a wishlist na Steam.','ok')}
    else throw 0;
   }catch(_){msg('Ops, não consegui enviar agora. Tenta de novo em um minutinho ou me chama no Discord.','erro')}
   bt.disabled=false;bt.textContent='Quero apoiar';
