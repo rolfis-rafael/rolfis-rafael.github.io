@@ -271,12 +271,18 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;opa
     <div class="tit">⭐ APOIADORES / WISHLIST <b><i data-min>_</i></b></div>
     <div class="corpo">
       <div class="apoio-txt">
-        <h2 id="apoioTitulo">Quer o Cyber Riot na Steam?</h2>
-        <p>Ainda não tenho página na Steam porque a taxa pra abrir é US$100. Tô juntando apoiadores aqui no blog: quando bater a meta, eu pago a taxa, abro a página e aviso todo mundo da lista pra colocar na wishlist no primeiro dia.</p>
+        <h2 id="apoioTitulo">FAÇA PARTE DA CYBER RIOT</h2>
+        <p>Quer ver o Cyber Riot chegar na Steam? Entre grátis para a lista de apoiadores e receba o aviso quando a wishlist abrir. Se quiser, seu nick pode ficar registrado na história do jogo!</p>
         <div class="alerta-compra" role="note">
-          <b>FIQUE LIGADO:</b> acompanhe o <a href="https://www.instagram.com/cyberriotgame/" target="_blank" rel="noopener" style="color:var(--acido)">Instagram</a> e o <a href="https://discord.gg/zCNTcMbJJG" target="_blank" rel="noopener" style="color:var(--acido)">Discord</a>, é lá que eu aviso quando a wishlist abrir na Steam. Valor de lançamento: aproximadamente <b>R$34,90</b>, por cerca de 10 horas de gameplay.
+          <b>★ FOUNDING SKATERS</b><br>
+          Os primeiros 50 nicks autorizados farão parte do mural original da Cyber Riot.
         </div>
-        <div class="meta-txt"><span id="metaTxt">Meta: 170 apoiadores</span></div>
+        <div class="meta-txt"><span id="metaTxt">Missão 01: reunir 25 apoiadores • Meta final: 170</span></div>
+        <details class="alerta-compra">
+          <summary><b>Por que ainda não estamos na Steam?</b></summary>
+          <p>A taxa para abrir a página na Steam é de US$100. Quando alcançarmos a meta de 170 apoiadores, vou pagar a taxa, abrir a página e avisar todo mundo da lista.</p>
+          <p>Acompanhe o <a href="https://www.instagram.com/cyberriotgame/" target="_blank" rel="noopener" style="color:var(--acido)">Instagram</a> e o <a href="https://discord.gg/zCNTcMbJJG" target="_blank" rel="noopener" style="color:var(--acido)">Discord</a>. Valor de lançamento previsto: aproximadamente <b>R$34,90</b>, por cerca de 10 horas de gameplay.</p>
+        </details>
       </div>
       <div class="apoio-lista">
 
@@ -316,7 +322,7 @@ BOOCAO_YTB
         <label class="caixa" for="apNick">
           <input type="checkbox" id="apNick" name="autoriza_nick" value="sim">
           Autorizo mostrar meu nick na lista pública de apoiadores</label>
-        <button class="bt-apoiar" type="submit" id="btApoiar">Quero apoiar</button>
+        <button class="bt-apoiar" type="submit" id="btApoiar">Entrar na lista grátis</button>
         <div class="resposta" id="respApoio" role="status" aria-live="polite"></div>
         <p class="privacidade">Seu e-mail só serve pra eu te avisar quando a wishlist abrir na Steam. Nada de spam. Seu nick só aparece na lista pública se você marcar a caixinha, e dá pra pedir pra tirar quando quiser.</p>
         <a class="lk-discord" href="https://discord.gg/zCNTcMbJJG" target="_blank" rel="noopener" data-xp="discord">Prefere acompanhar? Entra no Discord</a>
@@ -481,8 +487,8 @@ const META_APOIADORES  = 170;  // meta que aparece na página
 // ======================================================
 (function(){
  const g=id=>document.getElementById(id);
- // a meta aparece no texto "Meta: ... apoiadores"; o número atual NÃO é mostrado de propósito
- g('metaTxt').textContent='Meta: '+META_APOIADORES+' apoiadores';
+ // Mostra a primeira missão e mantém a meta final. O número atual não é exibido.
+ g('metaTxt').textContent = 'Missão 01: reunir 25 apoiadores • Meta final: ' + META_APOIADORES;
 
  // nicks: lê a lista do <pre id="nicksAutorizados">, um por linha
  const nicks=g('nicksAutorizados').textContent.split('\n').map(s=>s.trim()).filter(Boolean);
@@ -513,7 +519,7 @@ const META_APOIADORES  = 170;  // meta que aparece na página
    if(r.ok&&j.success!==false){f.reset();msg('Valeu! Você entrou pra lista. Te aviso quando abrir a wishlist na Steam.','ok')}
    else throw 0;
   }catch(_){msg('Ops, não consegui enviar agora. Tenta de novo em um minutinho ou me chama no Discord.','erro')}
-  bt.disabled=false;bt.textContent='Quero apoiar';
+  bt.disabled=false;bt.textContent='Entrar na lista grátis';
  });
 })();
 
